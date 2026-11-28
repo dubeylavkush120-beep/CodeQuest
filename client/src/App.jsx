@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Activity, ArrowDownRight, ArrowRight, ArrowUpRight, AtSign, Award, Bell, BookOpen, Brain, CalendarDays, Check, CheckCircle2, ChevronDown, CircleHelp, Code2, Coins, Copy, ExternalLink, Eye, EyeOff, Flame, Github, Goal, LayoutDashboard, Lock, LogOut, Mail, Menu, Moon, Plus, Printer, RefreshCw, Search, Settings, Shield, ShieldCheck, Snowflake, Sparkles, Sun, Swords, Trophy, UserRound, Users, X, Zap } from 'lucide-react';
+import { Activity, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, AtSign, Award, Bell, BookOpen, Brain, CalendarDays, Check, CheckCircle2, ChevronDown, CircleHelp, Code2, Coins, Copy, ExternalLink, Eye, EyeOff, Flame, Github, Globe, Goal, LayoutDashboard, Lock, LogOut, Mail, Menu, Moon, Plus, Printer, RefreshCw, Search, Settings, Shield, ShieldCheck, Snowflake, Sparkles, Sun, Swords, Trophy, UserRound, Users, X, Zap } from 'lucide-react';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useForm } from 'react-hook-form';
 import { motion } from 'framer-motion';
@@ -35,43 +35,243 @@ export default function App() {
   useEffect(() => { if (!localStorage.getItem('cq_token')) { setLoading(false); setTokenReady(true); return; } api.get('/auth/me').then(r => setUser(r.data.user)).catch(() => localStorage.removeItem('cq_token')).finally(() => { setLoading(false); setTokenReady(true); }); }, []);
   const logout = () => { localStorage.removeItem('cq_token'); setUser(null); navigate('/'); };
   const signIn = async (values) => { setError(''); try { const endpoint = authMode === 'register' ? '/auth/register' : '/auth/login'; const r = await api.post(endpoint, values); localStorage.setItem('cq_token', r.data.token); setUser(r.data.user); navigate('/'); } catch (e) { setError(e.response?.data?.message || 'Could not connect. Is the API running?'); } };
-  if (publicMatch) return <PublicProfile username={publicMatch[1]}/>;
+  if (publicMatch) return <PublicProfile username={publicMatch[1]} theme={theme} toggleTheme={toggleTheme}/>;
   if (loading || !tokenReady) return <div className="boot"><div className="brand-mark"><Code2 size={21}/></div><span>Loading CodeQuest...</span></div>;
   if (!user) return <AuthScreen mode={authMode} setMode={setAuthMode} onSubmit={signIn} error={error} theme={theme} toggleTheme={toggleTheme}/>;
   return <Workspace user={user} setUser={setUser} logout={logout} theme={theme} toggleTheme={toggleTheme} setTheme={setTheme}/>;
 }
 
-function PublicProfile({ username }) {
-  const [profile, setProfile] = useState(null), [error, setError] = useState('');
-  useEffect(() => { api.get(`/public/${username}`).then(r => setProfile(r.data)).catch(e => setError(e.response?.data?.message || 'Profile is unavailable.')); }, [username]);
-  if (error) return <div className="public-error"><div className="brand-mark"><Code2 size={20}/></div><h2>Profile unavailable</h2><p>{error}</p><a className="button" href="/">Open CodeQuest</a></div>;
-  if (!profile) return <div className="boot">Loading profile…</div>;
-  return (
-    <div className={`public-page theme-${profile.portfolio.theme}`}>
-      <div className="public-cover"/>
-      <div className="public-card">
-        <div className="preview-avatar">{profile.user.name.slice(0,1).toUpperCase()}</div>
-        <span className="preview-tag">CODEQUEST DEVELOPER · {profile.dna?.archetype || profile.user.equippedTitle || 'Explorer'}</span>
-        <h1>{profile.user.name}</h1>
-        <div className="preview-handle">@{profile.user.username}{profile.user.college ? ` · ${profile.user.college}` : ''}</div>
-        <p>{profile.portfolio.headline}</p>
+function PublicProfile({ username, theme, toggleTheme }) {
+  const [profile, setProfile] = useState(null), [error, setError] = useState(''), [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
+  useEffect(() => {
+    setLoading(true);
+    setError('');
+    api.get(`/public/${username}`)
+      .then(r => setProfile(r.data))
+      .catch(e => setError(e.response?.data?.message || 'Profile is unavailable.'))
+      .finally(() => setLoading(false));
+  }, [username]);
+
+  const goBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate('/');
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="boot">
+        <div className="brand-mark"><Code2 size={22} className="spin" /></div>
+        <span>Loading @{username}&apos;s profile…</span>
+      </div>
+    );
+  }
+
+  if (error) {
+    const isPrivate = error.toLowerCase().includes('private');
+    return (
+      <div className="public-error">
+        <div className="brand-mark">{isPrivate ? <Lock size={20} /> : <CircleHelp size={20} />}</div>
+        <h2>{isPrivate ? 'Private Profile' : 'Profile Not Found'}</h2>
+        <p>{error}</p>
+        <div style={{ display: 'flex', gap: '10px', marginTop: '12px' }}>
+          <button type="button" className="button" onClick={goBack}>
+            <ArrowLeft size={14} /> Back to Leaderboard
+          </button>
+          <a className="button primary" href="/">Open CodeQuest</a>
+        </div>
+      </div>
+    );
+  }
+
+  if (!profile) return null;
+
+  const stats = profile.stats || {};
+  const user = profile.user || {};
+  const portfolio = profile.portfolio || {};
+  const accounts = profile.accounts || [];
+  const badges = profile.badges || [];
+  const links = portfolio.links || {};
+
+  return (
+    <div className={`public-page theme-${portfolio.theme || 'midnight'}`}>
+      <div className="public-top-nav">
+        <div className="public-top-left">
+          <button type="button" className="button small" onClick={goBack} title="Back to previous page">
+            <ArrowLeft size={14} /> Back
+          </button>
+          <div className="side-brand" style={{ padding: 0 }}>
+            <div className="brand-mark" style={{ width: '28px', height: '28px' }}><Code2 size={16} /></div>
+            <span style={{ fontSize: '15px' }}>codequest</span>
+          </div>
+        </div>
+        <div className="public-top-right">
+          <a className="button small" href="/">
+            <Trophy size={14} /> Leaderboard
+          </a>
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={toggleTheme}
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          >
+            {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
+            <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="public-cover" />
+      <div className="public-card">
+        {/* Profile Header */}
+        <div className="public-header-row">
+          <div className="preview-avatar">{user.name?.slice(0, 1).toUpperCase()}</div>
+          <div className="public-header-info">
+            <span className="preview-tag">
+              CODEQUEST DEVELOPER · {profile.dna?.archetype || user.equippedTitle || 'Explorer'}
+            </span>
+            <h1>{user.name}</h1>
+            <div className="preview-handle">
+              @{user.username}
+              {user.college && <span> · 🏛️ {user.college}</span>}
+              {user.graduationYear && <span> · 🎓 Class of {user.graduationYear}</span>}
+              {user.timezone && <span> · 🌐 {user.timezone}</span>}
+            </div>
+            <p className="public-headline">{portfolio.headline || user.bio || 'Building thoughtful software.'}</p>
+          </div>
+        </div>
+
+        {/* Featured Project Links */}
+        {(links.github || links.website || links.linkedin) && (
+          <div className="public-links-row">
+            {links.github && (
+              <a href={links.github} target="_blank" rel="noreferrer" className="public-link-pill">
+                <Github size={13} /> GitHub Profile
+              </a>
+            )}
+            {links.website && (
+              <a href={links.website} target="_blank" rel="noreferrer" className="public-link-pill">
+                <Globe size={13} /> Portfolio Website
+              </a>
+            )}
+            {links.linkedin && (
+              <a href={links.linkedin} target="_blank" rel="noreferrer" className="public-link-pill">
+                <ExternalLink size={13} /> LinkedIn
+              </a>
+            )}
+          </div>
+        )}
+
+        {/* Public Stats Grid */}
+        <div className="public-stats-grid">
+          <div className="public-stat-box">
+            <span className="stat-label">TOTAL PROBLEMS SOLVED</span>
+            <strong className="stat-num">{fmt(stats.solved || profile.totalSolved || 0)}</strong>
+            <span className="stat-sub">{accounts.length} connected platforms</span>
+          </div>
+          <div className="public-stat-box">
+            <span className="stat-label">CONTEST RATING</span>
+            <strong className="stat-num">{stats.highestRating ? fmt(stats.highestRating) : (profile.highestRating ? fmt(profile.highestRating) : 'Unrated')}</strong>
+            <span className="stat-sub">Peak Competitive Rating</span>
+          </div>
+          <div className="public-stat-box">
+            <span className="stat-label">DEVELOPER SCORE</span>
+            <strong className="stat-num">{stats.score || 0}<small>/100</small></strong>
+            <span className="stat-sub">Verified Progress Metric</span>
+          </div>
+          <div className="public-stat-box">
+            <span className="stat-label">ACTIVE STREAK</span>
+            <strong className="stat-num">{stats.streak || 0} <small>days</small></strong>
+            <span className="stat-sub">Longest: {stats.longestStreak || 0}d</span>
+          </div>
+        </div>
+
+        {/* Developer DNA Competency Radar */}
         {profile.dna && (
-          <div style={{ margin: '16px 0' }}>
+          <div className="public-section-block">
             <DeveloperDNACard dna={profile.dna} archetype={profile.dna?.archetype} />
           </div>
         )}
 
-        <div className="preview-skills">{profile.portfolio.skills.map(s=><span key={s}>{s}</span>)}</div>
-        <div className="preview-divider"/>
+        {/* Skills Chips */}
+        {portfolio.skills && portfolio.skills.length > 0 && (
+          <div className="public-section-block">
+            <h3 className="public-section-title">Verified Skills & Paradigms</h3>
+            <div className="preview-skills">
+              {portfolio.skills.map(s => <span key={s}>{s}</span>)}
+            </div>
+          </div>
+        )}
+
+        <div className="preview-divider" />
+
+        {/* Verified Coding Platforms */}
         <div className="public-platforms">
           <h3>Verified Coding Platforms</h3>
-          {profile.accounts.length ? profile.accounts.map(a=><div key={a._id}><span>{a.platform} · @{a.handle}</span><strong>{fmt(a.stats?.solved)} solved {a.stats?.rating ? `· Rating ${fmt(a.stats.rating)}` : ''}</strong></div>) : <span>No public platform accounts yet.</span>}
+          {accounts.length ? (
+            <div className="public-accounts-list">
+              {accounts.map(a => (
+                <div key={a._id} className="public-account-item">
+                  <div className="public-account-left">
+                    <span className="table-platform">
+                      <i style={{ background: platformColors[a.platform] || '#a855f7' }} />
+                      <strong>{a.platform}</strong>
+                    </span>
+                    <span className="public-handle">@{a.handle}</span>
+                  </div>
+                  <div className="public-account-right">
+                    <strong>{fmt(a.stats?.solved)} solved</strong>
+                    {a.stats?.rating != null && <span>· Rating {fmt(a.stats.rating)}</span>}
+                    {a.stats?.rank && <em>({a.stats.rank})</em>}
+                    {a.profile?.profileUrl && (
+                      <a href={a.profile.profileUrl} target="_blank" rel="noreferrer" className="platform-link-btn" title={`Visit ${a.platform} Profile`}>
+                        <ExternalLink size={13} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <span className="text-muted">No public platform accounts synced yet.</span>
+          )}
         </div>
-        <div className="preview-bottom">
+
+        {/* Unlocked Badges & Milestones */}
+        {badges.length > 0 && (
+          <div className="public-section-block" style={{ marginTop: '20px' }}>
+            <h3 className="public-section-title">Unlocked Achievements & Badges</h3>
+            <div className="badge-grid" style={{ marginTop: '10px' }}>
+              {badges.map((b, i) => {
+                const tier = (b.tier || 'COMMON').toLowerCase();
+                return (
+                  <div className={`badge-card ${b.unlocked ? 'unlocked' : 'locked'}`} key={b.name}>
+                    <div className={`badge-art badge-${i} tier-${tier}`}>
+                      <BadgeIcon name={b.name} icon={b.icon} index={i} size={18} />
+                      {b.unlocked && <span className="badge-check"><Check size={10} /></span>}
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
+                      <strong>{b.name}</strong>
+                      <span className={`badge-tier-tag ${tier}`} style={{ width: 'fit-content', padding: '1px 5px', fontSize: 8 }}>
+                        {b.tier || 'COMMON'}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Dossier Footer */}
+        <div className="preview-bottom" style={{ marginTop: '25px' }}>
           <span><Code2 size={13}/> VERIFIED CODEQUEST DOSSIER</span>
           <div style={{ display: 'flex', gap: '8px' }}>
-            <button className="button small" onClick={() => window.print()}><Printer size={13}/> Print Dossier</button>
+            <button type="button" className="button small" onClick={() => window.print()}><Printer size={13}/> Print Dossier</button>
             <a className="button small primary" href="/">Create your own</a>
           </div>
         </div>
@@ -1239,7 +1439,7 @@ function PageContent({ page, data, user, setUser, reload, notify, theme, setThem
   if (page === 'Activity') return <ActivityPage reload={reload} notify={notify}/>;
   if (page === 'Goals') return <GoalsPage goals={data?.goals || []} reload={reload} notify={notify}/>;
   if (page === 'Achievements') return <AchievementsPage badges={data?.badges || []}/>;
-  if (page === 'Leaderboard') return <LeaderboardPage currentUser={user}/>;
+  if (page === 'Leaderboard') return <LeaderboardPage currentUser={user} onNavigate={onNavigate}/>;
   if (page === 'Portfolio') return <PortfolioPage user={user} notify={notify}/>;
   if (page === 'Settings') return <SettingsPage user={user} setUser={setUser} notify={notify} theme={theme} setTheme={setTheme}/>;
   return null;
@@ -1607,11 +1807,102 @@ function AchievementsPage({ badges = [] }) {
   );
 }
 
-function LeaderboardPage({ currentUser }) {
+function LeaderboardPage({ currentUser, onNavigate }) {
+  const navigate = useNavigate();
   const [items, setItems] = useState([]), [filter, setFilter] = useState('Global'), [query, setQuery] = useState('');
   useEffect(() => { api.get('/leaderboard').then(r => setItems(r.data.leaderboard)).catch(() => {}); }, []);
   const list = items.filter(x => (filter !== 'My college' || (currentUser.college && x.college === currentUser.college)) && `${x.name} ${x.username} ${x.college || ''}`.toLowerCase().includes(query.toLowerCase()));
-  return <div className="section-stack"><div className="panel section-panel"><div className="panel-header"><div><h3>Community leaderboard</h3><p>Ranked by a simple progress score from available account data.</p></div><div className="leader-tools"><select value={filter} onChange={e => setFilter(e.target.value)}><option>Global</option><option>My college</option></select><div className="table-search"><Search size={15}/><input placeholder="Find a developer" value={query} onChange={e => setQuery(e.target.value)}/></div></div></div><div className="leader-explainer"><Sparkles size={15}/> Score = available manually entered solves and verified activity. This is a community progress metric, not a skill or employability rating.</div><div className="table-wrap"><table className="leader-table"><thead><tr><th>RANK</th><th>DEVELOPER</th><th>COLLEGE</th><th>PROBLEMS</th><th>PROGRESS SCORE</th></tr></thead><tbody>{list.map((x,i) => <tr key={x.username} className={x.username === currentUser.username ? 'current-row' : ''}><td><span className={`rank ${i<3 ? `rank-${i+1}` : ''}`}>{String(i+1).padStart(2,'0')}</span></td><td><div className="leader-person"><div className="avatar small-avatar">{x.name.slice(0,1)}</div><span><strong>{x.name}{x.username === currentUser.username && <em> YOU</em>}</strong><small>@{x.username}</small></span></div></td><td>{x.college || '—'}</td><td>{fmt(x.solved)}</td><td><span className="leader-score">{x.score}<small>/100</small></span></td></tr>)}</tbody></table>{!list.length && <div className="section-empty compact"><strong>No developers found</strong><span>Try another search.</span></div>}</div></div></div>;
+
+  const handleUserClick = (targetUsername) => {
+    navigate(`/u/${targetUsername}`);
+  };
+
+  return (
+    <div className="section-stack">
+      <div className="panel section-panel">
+        <div className="panel-header">
+          <div>
+            <h3>Community leaderboard</h3>
+            <p>Ranked by verified problems solved and platform activity. Click any developer to view their public profile.</p>
+          </div>
+          <div className="leader-tools">
+            <select value={filter} onChange={e => setFilter(e.target.value)}>
+              <option>Global</option>
+              <option>My college</option>
+            </select>
+            <div className="table-search">
+              <Search size={15}/>
+              <input placeholder="Find a developer" value={query} onChange={e => setQuery(e.target.value)}/>
+            </div>
+          </div>
+        </div>
+
+        <div className="leader-explainer">
+          <Sparkles size={15}/> Click any developer row, name, or avatar to inspect their verified live dossier, multi-platform telemetry, and unlocked achievements.
+        </div>
+
+        <div className="table-wrap">
+          <table className="leader-table">
+            <thead>
+              <tr>
+                <th>RANK</th>
+                <th>DEVELOPER</th>
+                <th>COLLEGE</th>
+                <th>PROBLEMS</th>
+                <th>PROGRESS SCORE</th>
+              </tr>
+            </thead>
+            <tbody>
+              {list.map((x, i) => (
+                <tr
+                  key={x.username}
+                  className={`leader-row-clickable ${x.username === currentUser.username ? 'current-row' : ''}`}
+                  onClick={() => handleUserClick(x.username)}
+                  title={`Click to view @${x.username}'s public profile`}
+                >
+                  <td>
+                    <span className={`rank ${i < 3 ? `rank-${i + 1}` : ''}`}>
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                  </td>
+                  <td>
+                    <div className="leader-person">
+                      <div
+                        className="avatar small-avatar"
+                        onClick={(e) => { e.stopPropagation(); handleUserClick(x.username); }}
+                        title={`View @${x.username}'s profile`}
+                      >
+                        {x.name.slice(0, 1).toUpperCase()}
+                      </div>
+                      <span>
+                        <strong
+                          onClick={(e) => { e.stopPropagation(); handleUserClick(x.username); }}
+                          className="leader-name-link"
+                        >
+                          {x.name}{x.username === currentUser.username && <em> YOU</em>}
+                        </strong>
+                        <small>@{x.username}</small>
+                      </span>
+                      <ExternalLink size={12} className="leader-link-icon" title="View profile" />
+                    </div>
+                  </td>
+                  <td>{x.college || '—'}</td>
+                  <td>{fmt(x.solved)}</td>
+                  <td><span className="leader-score">{x.score}<small>/100</small></span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {!list.length && (
+            <div className="section-empty compact">
+              <strong>No developers found</strong>
+              <span>Try another search query or switch filters.</span>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function PortfolioPage({ user, notify }) {

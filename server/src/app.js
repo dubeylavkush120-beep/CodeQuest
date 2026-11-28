@@ -597,15 +597,109 @@ app.post('/api/duels/:code/finish', auth, handle(async (req, res) => {
 }));
 
 app.get('/api/public/:username', handle(async (req, res) => {
-  const user = await User.findOne({ username: req.params.username.toLowerCase() }).select('name username college bio streakFreezes equippedTitle equippedTheme');
-  if (!user) return fail(res, 404, 'Profile not found.');
-  const portfolio = await Portfolio.findOne({ user: user.id, isPublic: true });
-  if (!portfolio) return fail(res, 404, 'This profile is private.');
-  const accounts = await PlatformAccount.find({ user: user.id }).select('platform handle stats profile verified');
-  const totalSolved = accounts.reduce((sum, a) => sum + (a.stats?.solved || 0), 0);
+  const usernameParam = (req.params.username || '').trim().toLowerCase();
+  const user = await User.findOne({ username: usernameParam }).select('name username college graduationYear bio timezone streakFreezes equippedTitle equippedTheme createdAt');
+  if (!user) return fail(res, 404, 'Developer profile not found.');
+
+  const portfolio = await Portfolio.findOne({ user: user.id });
+  if (portfolio && portfolio.isPublic === false) {
+    return fail(res, 403, 'This profile has been set to private by the user.');
+  }
+
+  const effectivePortfolio = portfolio ? {
+    theme: portfolio.theme || 'midnight',
+    headline: portfolio.headline || user.bio || 'Building thoughtful software, one solve at a time.',
+    skills: portfolio.skills || [],
+    links: portfolio.links || {},
+    isPublic: portfolio.isPublic ?? true
+  } : {
+    theme: 'midnight',
+    headline: user.bio || 'Building thoughtful software, one solve at a time.',
+    skills: ['Problem Solving', 'Data Structures', 'Algorithms'],
+    links: {},
+    isPublic: true
+  };
+
+  const [accounts, activities] = await Promise.all([
+    PlatformAccount.find({ user: user.id }).sort({ platform: 1 }),
+    Activity.find({ user: user.id, verified: true }).sort({ date: -1 }).limit(365)
+  ]);
+
+  const solved = accounts.reduce((sum, a) => sum + (a.stats?.solved || 0), 0);
+  const verifiedSolved = activities.reduce((sum, a) => sum + a.solved, 0);
+  const totalSolved = solved + verifiedSolved;
   const highestRating = accounts.reduce((max, a) => Math.max(max, a.stats?.rating || 0), 0);
-  const dna = computeDeveloperDNA(accounts, 0, 0);
-  res.json({ user: safeUser(user), portfolio, accounts, dna, totalSolved, highestRating });
+
+  // Compute live streak
+  const byDay = new Map();
+  accounts.forEach(a => {
+    if (a.stats?.history && typeof a.stats.history === 'object') {
+      for (const [day, count] of Object.entries(a.stats.history)) {
+        byDay.set(day, (byDay.get(day) || 0) + Number(count));
+      }
+    }
+  });
+  activities.forEach(a => {
+    const day = new Date(a.date).toISOString().slice(0, 10);
+    byDay.set(day, (byDay.get(day) || 0) + a.solved);
+  });
+  const dates = [...byDay.keys()].sort();
+  let current = 0, longest = 0, prior = null;
+  dates.forEach(day => {
+    const date = new Date(`${day}T00:00:00Z`);
+    if (prior && (date - prior) / 86400000 === 1) current++;
+    else current = 1;
+    longest = Math.max(longest, current);
+    prior = date;
+  });
+  const today = new Date().toISOString().slice(0, 10);
+  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  const streak = dates.at(-1) === today || dates.at(-1) === yesterday ? current : 0;
+
+  const score = Math.min(100, Math.round((Math.min(solved, 500) / 500 * 35) + (Math.min(longest, 30) / 30 * 25) + (Math.min(accounts.length, 4) / 4 * 15) + (Math.min(activities.length, 100) / 100 * 25)));
+  const xp = (totalSolved * 10) + (longest * 25) + (accounts.length * 50);
+  const level = Math.max(1, Math.floor(xp / 500) + 1);
+
+  const badges = [
+    { name: 'First Steps', unlocked: totalSolved >= 1 || accounts.length >= 1, description: 'Connect a platform or solve your first problem.', tier: 'COMMON', icon: 'zap' },
+    { name: 'Multi-Platform', unlocked: accounts.length >= 2, description: 'Sync at least 2 coding platform profiles.', tier: 'RARE', icon: 'users' },
+    { name: 'Streak Master', unlocked: longest >= 3 || streak >= 3, description: 'Maintain a 3-day consecutive coding streak.', tier: 'RARE', icon: 'flame' },
+    { name: 'Century Club', unlocked: totalSolved >= 100, description: 'Reach 100 total solved coding problems.', tier: 'EPIC', icon: 'award' },
+    { name: 'Problem Slayer', unlocked: totalSolved >= 500, description: 'Solve 500+ problems across all platforms.', tier: 'LEGENDARY', icon: 'swords' },
+    { name: 'Rating Champion', unlocked: highestRating >= 1600, description: 'Reach 1600+ rating on any coding platform.', tier: 'LEGENDARY', icon: 'trophy' }
+  ];
+
+  const dna = computeDeveloperDNA(accounts, streak, dates.length);
+
+  res.json({
+    user: {
+      id: user.id,
+      name: user.name,
+      username: user.username,
+      college: user.college,
+      graduationYear: user.graduationYear,
+      bio: user.bio,
+      timezone: user.timezone,
+      equippedTitle: user.equippedTitle || 'Explorer',
+      equippedTheme: user.equippedTheme || 'cyberpunk',
+      createdAt: user.createdAt
+    },
+    portfolio: effectivePortfolio,
+    accounts,
+    badges,
+    dna,
+    stats: {
+      solved: totalSolved,
+      platforms: accounts.length,
+      streak,
+      longestStreak: longest,
+      score,
+      xp,
+      level,
+      highestRating,
+      verifiedDays: dates.length
+    }
+  });
 }));
 
 const __filename = fileURLToPath(import.meta.url);
