@@ -405,11 +405,15 @@ const CURATED_PROBLEMS = [
 ];
 
 app.get('/api/cards/:username.svg', handle(async (req, res) => {
-  const user = await User.findOne({ username: req.params.username.toLowerCase() }).select('name username');
+  const usernameParam = (req.params.username || '').toLowerCase().trim();
+  const user = await User.findOne({ username: usernameParam }).select('name username equippedTitle');
   if (!user) {
-    res.setHeader('Content-Type', 'image/svg+xml');
+    res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'max-age=0, no-cache, no-store, must-revalidate');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
     return res.send(generateCardSVG({
-      username: req.params.username,
+      username: usernameParam,
       name: 'Developer',
       totalSolved: 0,
       streak: 0,
@@ -419,26 +423,85 @@ app.get('/api/cards/:username.svg', handle(async (req, res) => {
       level: 1
     }));
   }
-  const accounts = await PlatformAccount.find({ user: user.id });
-  const totalSolved = accounts.reduce((sum, a) => sum + (a.stats?.solved || 0), 0);
+
+  // If ?sync=1 or ?refresh=1 is passed, sync connected platform accounts on the fly
+  if (req.query.sync === '1' || req.query.refresh === '1') {
+    try {
+      const existingAccounts = await PlatformAccount.find({ user: user.id });
+      for (const account of existingAccounts) {
+        try {
+          const synced = await syncPlatformData(account.platform, account.handle.trim());
+          account.handle = synced.handle;
+          account.stats = synced.stats;
+          account.profile = synced.profile;
+          account.source = `${account.platform.toLowerCase()}-api`;
+          account.syncedAt = new Date();
+          account.verified = true;
+          await account.save();
+        } catch (syncErr) {
+          console.error(`Card on-the-fly sync error for ${account.platform}:`, syncErr.message);
+        }
+      }
+    } catch (e) {
+      console.error('Error during card live sync:', e.message);
+    }
+  }
+
+  const [accounts, activities] = await Promise.all([
+    PlatformAccount.find({ user: user.id }).sort({ platform: 1 }),
+    Activity.find({ user: user.id, verified: true }).sort({ date: -1 }).limit(365)
+  ]);
+
+  const solved = accounts.reduce((sum, a) => sum + (a.stats?.solved || 0), 0);
+  const verifiedSolved = activities.reduce((sum, a) => sum + a.solved, 0);
+  const totalSolved = solved + verifiedSolved;
   const highestRating = accounts.reduce((max, a) => Math.max(max, a.stats?.rating || 0), 0);
-  const dna = computeDeveloperDNA(accounts, 0, 0);
-  const xp = (totalSolved * 10) + (accounts.length * 50);
+
+  // Compute live streak from verified platform history and activities
+  const byDay = new Map();
+  accounts.forEach(a => {
+    if (a.stats?.history && typeof a.stats.history === 'object') {
+      for (const [day, count] of Object.entries(a.stats.history)) {
+        byDay.set(day, (byDay.get(day) || 0) + Number(count));
+      }
+    }
+  });
+  activities.forEach(a => {
+    const day = new Date(a.date).toISOString().slice(0, 10);
+    byDay.set(day, (byDay.get(day) || 0) + a.solved);
+  });
+  const dates = [...byDay.keys()].sort();
+  let current = 0, longest = 0, prior = null;
+  dates.forEach(day => {
+    const date = new Date(`${day}T00:00:00Z`);
+    if (prior && (date - prior) / 86400000 === 1) current++;
+    else current = 1;
+    longest = Math.max(longest, current);
+    prior = date;
+  });
+  const today = new Date().toISOString().slice(0, 10);
+  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  const streak = dates.at(-1) === today || dates.at(-1) === yesterday ? current : 0;
+
+  const dna = computeDeveloperDNA(accounts, streak, dates.length);
+  const xp = (totalSolved * 10) + (longest * 25) + (accounts.length * 50);
   const level = Math.max(1, Math.floor(xp / 500) + 1);
 
   const svg = generateCardSVG({
     username: user.username,
     name: user.name,
     totalSolved,
-    streak: Math.max(1, accounts.length * 3),
+    streak,
     highestRating,
-    archetype: dna.archetype,
+    archetype: user.equippedTitle || dna.archetype || 'Explorer',
     accountsCount: accounts.length,
     level
   });
 
-  res.setHeader('Content-Type', 'image/svg+xml');
-  res.setHeader('Cache-Control', 'public, max-age=1800');
+  res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
+  res.setHeader('Cache-Control', 'max-age=0, no-cache, no-store, must-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
   res.send(svg);
 }));
 

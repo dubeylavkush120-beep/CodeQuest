@@ -1908,6 +1908,8 @@ function LeaderboardPage({ currentUser, onNavigate }) {
 function PortfolioPage({ user, notify }) {
   const [form, setForm] = useState({ theme: 'midnight', headline: 'Building thoughtful software.', skills: [], links: { github: '', website: '', linkedin: '' }, isPublic: true });
   const [skill, setSkill] = useState('');
+  const [cardTimestamp, setCardTimestamp] = useState(Date.now());
+  const [syncingCard, setSyncingCard] = useState(false);
 
   useEffect(() => {
     api.get('/portfolio').then(r => {
@@ -1923,6 +1925,7 @@ function PortfolioPage({ user, notify }) {
     try {
       await api.put('/portfolio', form);
       notify('Portfolio saved.');
+      setCardTimestamp(Date.now());
     } catch(e) {
       notify(e.response?.data?.message || 'Could not save portfolio.');
     }
@@ -1944,6 +1947,20 @@ function PortfolioPage({ user, notify }) {
     const md = `[![CodeQuest Stats](${window.location.origin}/api/cards/${user.username}.svg)](${window.location.origin}/u/${user.username})`;
     await navigator.clipboard.writeText(md);
     notify('GitHub README Markdown copied to clipboard!');
+  };
+
+  const refreshCard = async () => {
+    setSyncingCard(true);
+    try {
+      const r = await api.post('/platforms/sync-all');
+      setCardTimestamp(Date.now());
+      notify(r.data.note || 'Synced latest platform data & refreshed card!');
+    } catch {
+      setCardTimestamp(Date.now());
+      notify('Card preview reloaded with latest database figures.');
+    } finally {
+      setSyncingCard(false);
+    }
   };
 
   return (
@@ -2000,14 +2017,27 @@ function PortfolioPage({ user, notify }) {
             <h3>Embed in your GitHub Profile README</h3>
             <p>Showcase your verified live CodeQuest statistics directly on your GitHub profile.</p>
           </div>
-          <button className="button primary" onClick={copyReadmeMarkdown}>
-            <Copy size={14} /> Copy README Markdown
-          </button>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+            <button
+              type="button"
+              className="button btn-refresh"
+              onClick={refreshCard}
+              disabled={syncingCard}
+              title="Sync live profiles across LeetCode, Codeforces, etc. and refresh this card"
+            >
+              <RefreshCw size={14} className={syncingCard ? 'spin' : ''} />
+              <span>{syncingCard ? 'Syncing...' : 'Sync & Refresh Card'}</span>
+            </button>
+            <button type="button" className="button primary" onClick={copyReadmeMarkdown}>
+              <Copy size={14} /> Copy README Markdown
+            </button>
+          </div>
         </div>
 
         <div className="readme-preview-wrap">
           <img
-            src={`/api/cards/${user.username}.svg`}
+            key={cardTimestamp}
+            src={`/api/cards/${user.username}.svg?t=${cardTimestamp}`}
             alt={`${user.username} CodeQuest Stats`}
             style={{ maxWidth: '100%', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)' }}
           />
@@ -2016,6 +2046,11 @@ function PortfolioPage({ user, notify }) {
         <pre className="readme-code-block">
           <code>{`[![CodeQuest Stats](${window.location.origin}/api/cards/${user.username}.svg)](${window.location.origin}/u/${user.username})`}</code>
         </pre>
+
+        <p className="form-note" style={{ marginTop: '10px' }}>
+          <Sparkles size={13} style={{ color: '#a78bfa', verticalAlign: 'middle', marginRight: '5px' }} />
+          <strong>Instant Live Update:</strong> Card data reflects verified platform solves. If GitHub&apos;s external proxy (Camo) caches your README badge, click <strong>Sync &amp; Refresh Card</strong> above, or add <code>?v=1</code> to your markdown link to force GitHub to bypass its cache.
+        </p>
       </div>
     </div>
   );
