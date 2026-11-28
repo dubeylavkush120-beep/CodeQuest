@@ -15,6 +15,7 @@ export default function App() {
   const [user, setUser] = useState(null), [tokenReady, setTokenReady] = useState(false);
   const [authMode, setAuthMode] = useState('login'), [loading, setLoading] = useState(true), [error, setError] = useState('');
   const [theme, setTheme] = useState(() => localStorage.getItem('cq_theme') || 'dark');
+  const [fontSize, setFontSize] = useState(() => localStorage.getItem('cq_font_size') || 'medium');
   const navigate = useNavigate(), location = useLocation();
   const publicMatch = location.pathname.match(/^\/u\/([a-z0-9_]{3,24})$/i);
 
@@ -30,6 +31,13 @@ export default function App() {
     }
   }, [theme]);
 
+  useEffect(() => {
+    localStorage.setItem('cq_font_size', fontSize);
+    document.documentElement.setAttribute('data-font-size', fontSize);
+    document.body.classList.remove('font-size-small', 'font-size-medium', 'font-size-large', 'font-size-xlarge');
+    document.body.classList.add(`font-size-${fontSize}`);
+  }, [fontSize]);
+
   const toggleTheme = () => setTheme(t => (t === 'light' ? 'dark' : 'light'));
 
   useEffect(() => { if (!localStorage.getItem('cq_token')) { setLoading(false); setTokenReady(true); return; } api.get('/auth/me').then(r => setUser(r.data.user)).catch(() => localStorage.removeItem('cq_token')).finally(() => { setLoading(false); setTokenReady(true); }); }, []);
@@ -38,7 +46,7 @@ export default function App() {
   if (publicMatch) return <PublicProfile username={publicMatch[1]} theme={theme} toggleTheme={toggleTheme}/>;
   if (loading || !tokenReady) return <div className="boot"><div className="brand-mark"><Code2 size={21}/></div><span>Loading CodeQuest...</span></div>;
   if (!user) return <AuthScreen mode={authMode} setMode={setAuthMode} onSubmit={signIn} error={error} theme={theme} toggleTheme={toggleTheme}/>;
-  return <Workspace user={user} setUser={setUser} logout={logout} theme={theme} toggleTheme={toggleTheme} setTheme={setTheme}/>;
+  return <Workspace user={user} setUser={setUser} logout={logout} theme={theme} toggleTheme={toggleTheme} setTheme={setTheme} fontSize={fontSize} setFontSize={setFontSize}/>;
 }
 
 function PublicProfile({ username, theme, toggleTheme }) {
@@ -536,7 +544,7 @@ function AuthScreen({ mode, setMode, onSubmit, error, theme, toggleTheme }) {
   );
 }
 
-function Workspace({ user, setUser, logout, theme, toggleTheme, setTheme }) {
+function Workspace({ user, setUser, logout, theme, toggleTheme, setTheme, fontSize, setFontSize }) {
   const location = useLocation(), navigate = useNavigate();
   const initialPage = location.pathname.toLowerCase() === '/profile' ? 'Profile' : 'Dashboard';
   const [page, setPage] = useState(initialPage), [mobileNav, setMobileNav] = useState(false), [toast, setToast] = useState('');
@@ -598,7 +606,7 @@ function Workspace({ user, setUser, logout, theme, toggleTheme, setTheme }) {
     <aside className={`sidebar ${mobileNav ? 'show' : ''}`}><div className="side-brand"><div className="brand-mark"><Code2 size={20}/></div><span>codequest</span><button className="mobile-close icon-button" onClick={() => setMobileNav(false)}><X size={18}/></button></div><div className="side-label">WORKSPACE</div><nav>{navItems.map(item => { const I = iconMap[item]; return <button key={item} onClick={() => handleNavigate(item)} className={`nav-item ${page === item ? 'active' : ''}`}><I size={17}/><span>{item}</span>{item === 'Achievements' && <span className="nav-count">2</span>}</button>; })}</nav><div className="side-spacer"/><div className="sidebar-plan"><div className="plan-icon"><Sparkles size={16}/></div><div><strong>Your next milestone</strong><span>{dashboard?.stats?.solved ? `${Math.max(0, 100 - dashboard.stats.solved)} solves to Century Club` : 'Sync your first profile'}</span></div><ArrowRight size={15}/></div><div className="user-menu"><button type="button" className={`user-profile-btn ${page === 'Profile' ? 'active' : ''}`} onClick={() => handleNavigate('Profile')} title="View your profile" aria-label="View your profile"><div className="avatar">{user.name?.slice(0,1).toUpperCase()}</div><div className="user-info"><strong>{user.name}</strong><span>@{user.username} · {user.equippedTitle || 'Explorer'}</span></div></button><button className="icon-button" onClick={logout} title="Sign out" aria-label="Sign out"><LogOut size={17}/></button></div></aside>
     {mobileNav && <div className="scrim" onClick={() => setMobileNav(false)}/>}
     <main className="main"><header className="topbar"><div className="top-left"><button className="icon-button mobile-menu" onClick={() => setMobileNav(true)} aria-label="Open menu"><Menu size={20}/></button><div className="breadcrumb">Workspace <span>/</span> <strong>{page}</strong></div></div><div className="top-actions"><button className="theme-toggle-btn" onClick={toggleTheme} title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'} aria-label="Toggle theme">{theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}<span>{theme === 'dark' ? 'Light' : 'Dark'}</span></button><button className="button small btn-refresh" onClick={refreshAllPlatforms} disabled={refreshingAll} title="One-click refresh: fetch latest solved problems & contest ratings"><RefreshCw size={13} className={refreshingAll ? 'spin' : ''}/><span>{refreshingAll ? 'Syncing...' : 'Refresh Stats'}</span></button><button className="streak-freeze-pill" onClick={buyFreeze} title="Click to acquire streak freeze protection"><Snowflake size={14}/><span>{user.streakFreezes ?? 1} Freeze</span></button><div className="search-box"><Search size={16}/><input placeholder="Search anything..." aria-label="Search"/><kbd>⌘ K</kbd></div><button className="icon-button notification-button" title="Notifications" onClick={() => notify('You’re all caught up.') }><Bell size={18}/><i/></button><button type="button" className={`top-avatar top-profile-btn ${page === 'Profile' ? 'active' : ''}`} onClick={() => handleNavigate('Profile')} title="View your Profile" aria-label="View your Profile">{user.name?.slice(0,1).toUpperCase()}</button></div></header><div className="content"><div className="page-heading"><div><div className="eyebrow"><PageIcon size={13}/> CODEQUEST / {page.toUpperCase()}</div><h1>{page === 'Dashboard' ? `Good ${greet}, ${user.name?.split(' ')[0]}.` : page}</h1><p>{page === 'Dashboard' ? 'Here’s what your coding journey looks like today.' : pageSubtitle(page)}</p></div>{page === 'Dashboard' && <button className="button primary" onClick={() => handleNavigate('Activity')}><Plus size={16}/> Log activity</button>}</div>
-      {page === 'Dashboard' ? <DashboardPage data={dashboard} user={user} onNavigate={handleNavigate} onReload={reload} notify={notify} onRefreshAll={refreshAllPlatforms} isRefreshing={refreshingAll} theme={theme}/> : <PageContent page={page} data={dashboard} user={user} setUser={setUser} reload={reload} notify={notify} theme={theme} setTheme={setTheme} onNavigate={handleNavigate}/>}
+      {page === 'Dashboard' ? <DashboardPage data={dashboard} user={user} onNavigate={handleNavigate} onReload={reload} notify={notify} onRefreshAll={refreshAllPlatforms} isRefreshing={refreshingAll} theme={theme}/> : <PageContent page={page} data={dashboard} user={user} setUser={setUser} reload={reload} notify={notify} theme={theme} setTheme={setTheme} fontSize={fontSize} setFontSize={setFontSize} onNavigate={handleNavigate}/>}
     </div></main>{toast && <div className="toast"><Check size={16}/>{toast}</div>}</div>;
 }
 function greeting() {
@@ -1431,7 +1439,7 @@ function ProfilePage({ data, user, setUser, reload, notify, theme, onNavigate })
   );
 }
 
-function PageContent({ page, data, user, setUser, reload, notify, theme, setTheme, onNavigate }) {
+function PageContent({ page, data, user, setUser, reload, notify, theme, setTheme, fontSize, setFontSize, onNavigate }) {
   if (page === 'Profile') return <ProfilePage data={data} user={user} setUser={setUser} reload={reload} notify={notify} theme={theme} onNavigate={onNavigate}/>;
   if (page === 'Platforms') return <PlatformsPage accounts={data?.accounts || []} reload={reload} notify={notify}/>;
   if (page === 'Readiness') return <ReadinessPage notify={notify}/>;
@@ -1441,7 +1449,7 @@ function PageContent({ page, data, user, setUser, reload, notify, theme, setThem
   if (page === 'Achievements') return <AchievementsPage badges={data?.badges || []}/>;
   if (page === 'Leaderboard') return <LeaderboardPage currentUser={user} onNavigate={onNavigate}/>;
   if (page === 'Portfolio') return <PortfolioPage user={user} notify={notify}/>;
-  if (page === 'Settings') return <SettingsPage user={user} setUser={setUser} notify={notify} theme={theme} setTheme={setTheme}/>;
+  if (page === 'Settings') return <SettingsPage user={user} setUser={setUser} notify={notify} theme={theme} setTheme={setTheme} fontSize={fontSize} setFontSize={setFontSize}/>;
   return null;
 }
 
@@ -2056,7 +2064,7 @@ function PortfolioPage({ user, notify }) {
   );
 }
 
-function SettingsPage({ user, setUser, notify, theme, setTheme }) {
+function SettingsPage({ user, setUser, notify, theme, setTheme, fontSize = 'medium', setFontSize }) {
   const { register, handleSubmit, formState: { isSubmitting } } = useForm({ defaultValues: user });
   const save = async values => {
     try {
@@ -2154,6 +2162,43 @@ function SettingsPage({ user, setUser, notify, theme, setTheme }) {
                 <span className="theme-card-sub">Clean Modern Day</span>
               </div>
             </button>
+          </div>
+        </div>
+
+        {/* Font Size & Typography Scaling */}
+        <div className="settings-theme-section settings-font-section">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
+            <div>
+              <strong style={{ fontSize: '13px' }}>Font Size & Readability</strong>
+              <p className="settings-subtext">
+                Scale text size globally across the entire platform for your reading comfort.
+              </p>
+            </div>
+            <span className="font-badge-pill">{fontSize.toUpperCase()}</span>
+          </div>
+          <div className="font-size-selector-group">
+            {[
+              { id: 'small', label: 'Small', desc: 'Compact view', iconSize: 11 },
+              { id: 'medium', label: 'Medium', desc: 'Standard default', iconSize: 13 },
+              { id: 'large', label: 'Large', desc: 'Enhanced clarity', iconSize: 16 },
+              { id: 'xlarge', label: 'Extra Large', desc: 'Maximum readability', iconSize: 19 }
+            ].map(opt => (
+              <button
+                key={opt.id}
+                type="button"
+                className={`font-size-card ${fontSize === opt.id ? 'active' : ''}`}
+                onClick={() => {
+                  if (setFontSize) setFontSize(opt.id);
+                  notify(`Font size updated to ${opt.label}.`);
+                }}
+              >
+                <span className="font-size-preview" style={{ fontSize: `${opt.iconSize}px` }}>Aa</span>
+                <div style={{ textAlign: 'left' }}>
+                  <strong style={{ display: 'block', fontSize: '12px' }}>{opt.label}</strong>
+                  <span className="theme-card-sub">{opt.desc}</span>
+                </div>
+              </button>
+            ))}
           </div>
         </div>
 

@@ -3689,3 +3689,256 @@ body.light-theme .public-error p {
   color: #475569;
 }
 
+/* ==========================================================================
+   15. Global Font Size Adjustment & Scaling
+   ========================================================================== */
+
+/* Settings Font Selector Cards */
+.settings-font-section {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.font-size-selector-group {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+@media (max-width: 900px) {
+  .font-size-selector-group {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .font-size-selector-group {
+    grid-template-columns: 1fr;
+  }
+}
+.font-size-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid #282936;
+  border-radius: 12px;
+  background: #151620;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.font-size-card:hover {
+  border-color: #7c3aed;
+  background: #1a1b28;
+}
+.font-size-card.active {
+  border-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.14);
+  color: #c4b5fd;
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.2);
+}
+.font-size-preview {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: rgba(139, 92, 246, 0.15);
+  color: #a78bfa;
+  font-weight: 700;
+  flex-shrink: 0;
+  font-family: 'Space Grotesk', sans-serif;
+}
+.font-badge-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 12px;
+  background: rgba(139, 92, 246, 0.15);
+  color: #c4b5fd;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  letter-spacing: 0.6px;
+}
+
+/* Light Theme Support for Font Size Section */
+body.light-theme .settings-font-section {
+  border-top-color: #e2e8f0;
+}
+body.light-theme .font-size-card {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+}
+body.light-theme .font-size-card:hover {
+  border-color: #7c3aed;
+  background: #f1f5f9;
+}
+body.light-theme .font-size-card.active {
+  border-color: #7c3aed;
+  background: rgba(124, 58, 237, 0.08);
+  color: #6d28d9;
+  box-shadow: 0 2px 10px rgba(124, 58, 237, 0.15);
+}
+body.light-theme .font-size-preview {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+body.light-theme .font-badge-pill {
+  background: #ede9fe;
+  color: #6d28d9;
+  border-color: #ddd6fe;
+}
+
+/* --------------------------------------------------------------------------
+   GLOBAL FONT SIZE: SMALL (Compact View)
+   -------------------------------------------------------------------------- */
+html[data-font-size="small"] body,
+body.font-size-small {
+  font-size: 12.5px;
+}
+.font-size-small .page-heading h1 { font-size: 23px; }
+.font-size-small .page-heading p { font-size: 11px; }
+.font-size-small .panel-header h3 { font-size: 12px; }
+.font-size-small .panel-header p { font-size: 9px; }
+.font-size-small .nav-item { font-size: 11.5px; padding: 8px 10px; }
+.font-size-small .breadcrumb { font-size: 11px; }
+.font-size-small .user-info strong { font-size: 11px; }
+.font-size-small .user-info span { font-size: 9px; }
+.font-size-small .button { font-size: 10px; padding: 7px 11px; }
+.font-size-small .button.small { font-size: 9px; padding: 5px 8px; }
+.font-size-small input,
+.font-size-small select,
+.font-size-small textarea { font-size: 10px; padding: 8px 9px; }
+.font-size-small label { font-size: 9px; }
+.font-size-small .table-wrap th { font-size: 7.5px; }
+.font-size-small .table-wrap td { font-size: 9px; padding: 9px 10px; }
+.font-size-small .stat-value { font-size: 21px; }
+.font-size-small .stat-top { font-size: 9px; }
+.font-size-small .stat-change { font-size: 8px; }
+.font-size-small .badge-card strong { font-size: 9px; }
+.font-size-small .badge-card span { font-size: 7.5px; }
+.font-size-small .public-card h1 { font-size: 26px; }
+.font-size-small .public-headline { font-size: 11.5px; }
+.font-size-small .public-stat-box .stat-num { font-size: 19px; }
+.font-size-small .public-stat-box .stat-label { font-size: 8px; }
+.font-size-small .public-account-item { font-size: 11px; }
+.font-size-small .auth-card-header h2 { font-size: 21px; }
+.font-size-small .auth-card-header p { font-size: 11.5px; }
+.font-size-small .search-box input { font-size: 10px; }
+.font-size-small .eyebrow { font-size: 8px; }
+
+/* --------------------------------------------------------------------------
+   GLOBAL FONT SIZE: MEDIUM (Standard Default Baseline)
+   -------------------------------------------------------------------------- */
+html[data-font-size="medium"] body,
+body.font-size-medium {
+  font-size: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   GLOBAL FONT SIZE: LARGE (Enhanced Clarity)
+   -------------------------------------------------------------------------- */
+html[data-font-size="large"] body,
+body.font-size-large {
+  font-size: 15.5px;
+}
+.font-size-large .page-heading h1 { font-size: 30px; }
+.font-size-large .page-heading p { font-size: 13px; }
+.font-size-large .panel-header h3 { font-size: 14.5px; }
+.font-size-large .panel-header p { font-size: 11px; }
+.font-size-large .nav-item { font-size: 14px; padding: 11px 12px; }
+.font-size-large .breadcrumb { font-size: 13px; }
+.font-size-large .user-info strong { font-size: 13px; }
+.font-size-large .user-info span { font-size: 11px; }
+.font-size-large .button { font-size: 12px; padding: 10px 14px; }
+.font-size-large .button.small { font-size: 11px; padding: 7px 11px; }
+.font-size-large input,
+.font-size-large select,
+.font-size-large textarea { font-size: 12px; padding: 11px 12px; }
+.font-size-large label { font-size: 11px; }
+.font-size-large .table-wrap th { font-size: 9px; }
+.font-size-large .table-wrap td { font-size: 11.5px; padding: 13px 12px; }
+.font-size-large .stat-value { font-size: 28px; }
+.font-size-large .stat-top { font-size: 11px; }
+.font-size-large .stat-change { font-size: 10px; }
+.font-size-large .badge-card strong { font-size: 11px; }
+.font-size-large .badge-card span { font-size: 9px; }
+.font-size-large .public-card h1 { font-size: 33px; }
+.font-size-large .public-headline { font-size: 14px; }
+.font-size-large .public-stat-box .stat-num { font-size: 24px; }
+.font-size-large .public-stat-box .stat-label { font-size: 10px; }
+.font-size-large .public-account-item { font-size: 13px; }
+.font-size-large .auth-card-header h2 { font-size: 25px; }
+.font-size-large .auth-card-header p { font-size: 13.5px; }
+.font-size-large .search-box input { font-size: 12px; }
+.font-size-large .eyebrow { font-size: 10px; }
+
+/* --------------------------------------------------------------------------
+   GLOBAL FONT SIZE: EXTRA LARGE (Maximum Readability)
+   -------------------------------------------------------------------------- */
+html[data-font-size="xlarge"] body,
+body.font-size-xlarge {
+  font-size: 17px;
+}
+.font-size-xlarge .page-heading h1 { font-size: 33px; }
+.font-size-xlarge .page-heading p { font-size: 14.5px; }
+.font-size-xlarge .panel-header h3 { font-size: 16px; }
+.font-size-xlarge .panel-header p { font-size: 12px; }
+.font-size-xlarge .nav-item { font-size: 15px; padding: 12px 13px; }
+.font-size-xlarge .breadcrumb { font-size: 14px; }
+.font-size-xlarge .user-info strong { font-size: 14px; }
+.font-size-xlarge .user-info span { font-size: 12px; }
+.font-size-xlarge .button { font-size: 13px; padding: 11px 16px; }
+.font-size-xlarge .button.small { font-size: 12px; padding: 8px 12px; }
+.font-size-xlarge input,
+.font-size-xlarge select,
+.font-size-xlarge textarea { font-size: 13.5px; padding: 12px 13px; }
+.font-size-xlarge label { font-size: 12px; }
+.font-size-xlarge .table-wrap th { font-size: 10px; }
+.font-size-xlarge .table-wrap td { font-size: 13px; padding: 14px 13px; }
+.font-size-xlarge .stat-value { font-size: 31px; }
+.font-size-xlarge .stat-top { font-size: 12px; }
+.font-size-xlarge .stat-change { font-size: 11px; }
+.font-size-xlarge .badge-card strong { font-size: 12px; }
+.font-size-xlarge .badge-card span { font-size: 10px; }
+.font-size-xlarge .public-card h1 { font-size: 36px; }
+.font-size-xlarge .public-headline { font-size: 15.5px; }
+.font-size-xlarge .public-stat-box .stat-num { font-size: 27px; }
+.font-size-xlarge .public-stat-box .stat-label { font-size: 10.5px; }
+.font-size-xlarge .public-account-item { font-size: 14px; }
+.font-size-xlarge .auth-card-header h2 { font-size: 27px; }
+.font-size-xlarge .auth-card-header p { font-size: 15px; }
+.font-size-xlarge .search-box input { font-size: 13px; }
+.font-size-xlarge .eyebrow { font-size: 10.5px; }
+
+/* Responsive Overflow Safeguards */
+.font-size-large .topbar,
+.font-size-xlarge .topbar {
+  min-height: 65px;
+  height: auto;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.font-size-large .top-actions,
+.font-size-xlarge .top-actions {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.font-size-large .search-box,
+.font-size-xlarge .search-box {
+  width: auto;
+  min-width: 180px;
+  max-width: 260px;
+}
+.font-size-large .leader-tools,
+.font-size-xlarge .leader-tools {
+  flex-wrap: wrap;
+}
+.font-size-large .table-wrap,
+.font-size-xlarge .table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+
