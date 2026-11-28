@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CodeQuest - Project Synopsis Report (ICS-654)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 25mm 20mm 20mm 20mm;
+    @bottom-center {
+      content: counter(page);
+      font-size: 10pt;
+      font-family: 'Times New Roman', Times, serif;
+    }
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    color: #000000;
+    line-height: 1.5;
+    font-size: 12pt;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+  .page {
+    page-break-after: always;
+    min-height: 90vh;
+  }
+  .page:last-child {
+    page-break-after: avoid;
+  }
+  
+  /* Cover Page */
+  .cover-page {
+    text-align: center;
+    padding-top: 40px;
+  }
+  .cover-title {
+    font-size: 22pt;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .cover-subtitle {
+    font-size: 13pt;
+    font-style: italic;
+    margin-bottom: 45px;
+  }
+  .cover-synopsis {
+    font-size: 14pt;
+    font-weight: bold;
+    margin-bottom: 45px;
+  }
+  .cover-degree {
+    font-size: 13pt;
+    font-weight: bold;
+    margin-bottom: 50px;
+    line-height: 1.6;
+  }
+  .cover-submitted {
+    font-size: 12pt;
+    margin-bottom: 45px;
+    line-height: 1.6;
+  }
+  .cover-guidance {
+    font-size: 12pt;
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+  .cover-logo-box {
+    margin: 25px auto;
+    width: 110px;
+    height: 110px;
+    border: 2px solid #1e3a8a;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14pt;
+    color: #1e3a8a;
+  }
+  .cover-footer {
+    font-size: 11pt;
+    font-weight: bold;
+    line-height: 1.5;
+    margin-top: 30px;
+  }
+
+  /* Academic Headings */
+  h1.section-title {
+    font-size: 18pt;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: underline;
+    margin-top: 20px;
+    margin-bottom: 25px;
+  }
+  h2.main-chapter {
+    font-size: 16pt;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: underline;
+    margin-top: 15px;
+    margin-bottom: 25px;
+  }
+  h3.sub-section {
+    font-size: 13pt;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-top: 18px;
+    margin-bottom: 10px;
+  }
+  h4.nested-sub {
+    font-size: 12pt;
+    font-weight: bold;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+
+  p {
+    text-align: justify;
+    margin-bottom: 12px;
+    text-indent: 0;
+  }
+  ul, ol {
+    margin-top: 6px;
+    margin-bottom: 12px;
+    padding-left: 28px;
+  }
+  li {
+    margin-bottom: 6px;
+    text-align: justify;
+  }
+
+  /* Table styling */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 10.5pt;
+  }
+  th, td {
+    border: 1px solid #000000;
+    padding: 7px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+  }
+
+  /* Code & Diagram Pre */
+  pre.tree-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    overflow-x: auto;
+    margin: 12px 0;
+  }
+
+  /* Flow Diagram Box */
+  .diagram-container {
+    border: 1.5px solid #000000;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 16px 0;
+    background: #fafafa;
+    text-align: center;
+  }
+  .diagram-flow {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    font-family: sans-serif;
+    font-size: 9pt;
+    font-weight: bold;
+  }
+  .diagram-node {
+    border: 1.5px solid #1e3a8a;
+    background: #eff6ff;
+    padding: 8px 12px;
+    border-radius: 6px;
+  }
+  .diagram-arrow {
+    font-size: 14pt;
+    color: #1e3a8a;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: TITLE PAGE -->
+<div class="page cover-page">
+  <div class="cover-title">CODEQUEST</div>
+  <div class="cover-subtitle">(A Step Towards Developer Mastery & Unified Progression)</div>
+
+  <div class="cover-synopsis">Synopsis for Project (ICS-654)</div>
+
+  <div class="cover-degree">
+    Bachelor of Technology<br>
+    in<br>
+    Computer Science and Engineering
+  </div>
+
+  <div class="cover-submitted">
+    Submitted by<br><br>
+    <strong>2300520100000</strong><br>
+    <strong>Lavkush Dubey</strong>
+  </div>
+
+  <div class="cover-guidance">
+    Under the guidance of<br>
+    <strong>Dr. Pawan Kumar Tiwari</strong><br>
+    <strong>Mr. Akash</strong>
+  </div>
+
+  <div class="cover-logo-box">
+    <span>IET</span>
+    <span style="font-size: 8pt; font-weight: normal;">LUCKNOW</span>
+  </div>
+
+  <div class="cover-footer">
+    Department of Computer Science and Engineering<br>
+    INSTITUTE OF ENGINEERING AND TECHNOLOGY<br>
+    Dr. A.P.J. Abdul Kalam Technical University Uttar Pradesh<br>
+    2025–2026
+  </div>
+</div>
+
+<!-- PAGE 2: ACKNOWLEDGEMENT -->
+<div class="page">
+  <h1 class="section-title">Acknowledgement</h1>
+  <p>
+    I would like to express my sincere gratitude to the Almighty for giving me the strength, perseverance, and determination to complete this project successfully. I am extremely thankful to my project supervisor for his continuous guidance, valuable suggestions, and encouragement throughout the development of this work. His support has been instrumental in shaping the direction, architecture, and engineering quality of the project.
+  </p>
+  <p>
+    I am also grateful to the faculty members of the Department of Computer Science & Engineering for providing a supportive academic environment, computational infrastructure, and essential resources that helped me gain the knowledge required for this project. Their guidance throughout the semester played an important role in enhancing my understanding of full-stack web engineering, scalable databases, and artificial intelligence integration.
+  </p>
+  <p>
+    Finally, I would like to extend my heartfelt thanks to my parents, family, and peers for their constant motivation, patience, and support. Their encouragement helped me stay focused and complete the project within the mandated academic timeframe. I also thank everyone who directly or indirectly contributed to the successful completion of this work.
+  </p>
+</div>
+
+<!-- PAGE 3: ABSTRACT -->
+<div class="page">
+  <h1 class="section-title">Abstract</h1>
+  <p>
+    <strong>CodeQuest</strong> is an advanced, technology-driven developer progression and portfolio platform designed to resolve the fragmented developer identity problem prevalent in computer science education and competitive programming. Modern computer science undergraduates and software engineers distribute their algorithmic practice across several isolated platforms: LeetCode for technical interview preparation, Codeforces and CodeChef for timed competitive contests, GeeksforGeeks for foundational data structures, and GitHub for open-source development. However, these accomplishments exist in separate proprietary silos with no centralized mechanism to aggregate, verify, and present a coder's holistic technical competence.
+  </p>
+  <p>
+    By integrating smart multi-platform data ingestion, mathematical heuristics, and generative artificial intelligence, CodeQuest offers comprehensive insights into algorithmic consistency, problem-solving depth, and interview readiness. The system computes a normalized <strong>Developer Score (0–100)</strong>, constructs an interactive <strong>6-Axis Developer DNA</strong> radar chart (evaluating Data Structures, Algorithms, Real-World Dev, Speed & Grit, Problem Solving, and Math), and provides company-specific interview probability metrics for top technology firms through Google Gemini AI.
+  </p>
+  <p>
+    Through an engaging gamification loop featuring Experience Points (XP), dynamic leveling, earnable streak freezes, daily curated quests, and real-time 1v1 speed coding duels, the platform actively combats learner burnout and encourages consistent daily coding habits. CodeQuest aims to transform scattered problem-solving efforts into verified developer dossiers and embeddable GitHub cards, empowering students to present reliable, recruiter-ready credentials.
+  </p>
+</div>
+
+<!-- PAGE 4 & 5: TABLE OF CONTENTS -->
+<div class="page">
+  <h1 class="section-title">TABLE OF CONTENTS</h1>
+  
+  <p><strong>1. Introduction</strong></p>
+  <ul>
+    <li>1.1 Overview of Developer Tracking Platforms</li>
+    <li>1.2 Purpose and Objectives of the Report</li>
+    <li>1.3 Scope of the Project</li>
+    <li>1.4 Research Methodology</li>
+    <li>1.5 Contribution of the Project</li>
+  </ul>
+
+  <p><strong>2. Related Works</strong></p>
+  <ul>
+    <li>2.1 Early Online Judges and Isolated Competitive Platforms (2000–2010)</li>
+    <li>2.2 Rise of Modern DSA Platforms and Activity Trackers (2010–2016)</li>
+    <li>2.3 Behavior Change and Gamified Learning Applications (2016–2020)</li>
+    <li>2.4 AI-Assisted Evaluation and Code Intelligence Systems (2020–Present)</li>
+    <li>2.5 Holistic Developer Platforms and Gaps in Existing Systems</li>
+  </ul>
+
+  <p><strong>3. Existing / Proposed Methodology</strong></p>
+  <ul>
+    <li>3.1 Background of Technologies Used
+      <ul>
+        <li>3.1.1 MERN Stack Architecture</li>
+        <li>3.1.2 JWT & Bcrypt Authentication</li>
+        <li>3.1.3 Google Gemini AI Integration</li>
+      </ul>
+    </li>
+    <li>3.2 Existing Methods for Developer Tracking and Limitations</li>
+    <li>3.3 The Need for a New Integrated Methodology</li>
+    <li>3.4 Proposed Methodology for CodeQuest</li>
+    <li>3.5 System Architecture (Schematic & Description)</li>
+    <li>3.6 Workflow of the Proposed System</li>
+    <li>3.7 Advantages of Proposed Methodology</li>
+    <li>3.8 Summary</li>
+  </ul>
+
+  <p><strong>4. Expected Results</strong></p>
+  <ul>
+    <li>4.1 A Unified Developer Progression Platform</li>
+    <li>4.2 Interactive and Modern User Experience</li>
+    <li>4.3 Secure & Personalized User Profiles</li>
+    <li>4.4 Effective Consistency & Streak Tracking (Streak Freezes)</li>
+    <li>4.5 AI-Driven Interview Guidance & Company-Specific Readiness</li>
+    <li>4.6 Scalable and Efficient Backend Performance</li>
+    <li>4.7 Behavioral Impact on Developers</li>
+    <li>4.8 Overall Expected Outcome</li>
+    <li>4.9 Implementation Timeline & Introduction</li>
+    <li>4.10 Summary of Activities & Directory Structure</li>
+  </ul>
+
+  <p><strong>5. Conclusion</strong></p>
+  <ul>
+    <li>5.1 Future Scope</li>
+    <li>5.2 Scope for Improvement</li>
+  </ul>
+
+  <p><strong>6. References</strong></p>
+  <ul>
+    <li>6.1 Competitive Programming Platforms</li>
+    <li>6.2 Research and Best Practices</li>
+    <li>6.3 Industry Facts and Reports</li>
+    <li>6.4 Project Documentation and Submission Sources</li>
+    <li>6.5 Additional Readings and Reports</li>
+  </ul>
+</div>
+
+<!-- PAGE 6: CHAPTER 1 - INTRODUCTION -->
+<div class="page">
+  <h2 class="main-chapter">1. Introduction</h2>
+
+  <h3 class="sub-section">1.1 Overview of Developer Tracking Platforms</h3>
+  <p>
+    In recent years, technical software engineering evaluation has become heavily centered on demonstrated algorithmic fluency, competitive problem-solving ability, and verifiable version-controlled project development. Digital transformation has significantly influenced how students, competitive programmers, and hiring managers assess coding potential. From monitoring daily consistency heatmaps to evaluating complex Data Structures and Algorithms (DSA), technology-driven platforms play an indispensable role in shaping engineering careers.
+  </p>
+  <p>
+    A developer analytics platform refers to an integrated software system engineered to consolidate multi-source coding activity, analyze algorithmic competency, and present verified insights. Today, aspiring engineers divide their attention across fragmented domains: LeetCode for technical interview questions, Codeforces and CodeChef for live contests and rating benchmarks, GeeksforGeeks for core computer science concepts, and GitHub for collaborative open-source contributions. Globally, while platforms such as LeetCode, HackerRank, and Codeforces dominate algorithmic practice, each operates within its own closed garden.
+  </p>
+  <p>
+    <strong>CodeQuest</strong> stands as an evolution in this domain — a unified, AI-powered developer progression and portfolio ecosystem that integrates personal problem-solving telemetry, automated platform sync, gamification, 1v1 speed coding duels, and generative AI interview evaluation. It not only enables developers to measure their true algorithmic standing across platforms, but also incentivizes consistent daily practice through gamified XP curves, levels, and streak protection mechanisms.
+  </p>
+  <p>
+    Developing CodeQuest also served as a comprehensive, hands-on software engineering project for the student developer. The process involved architecting responsive user interfaces with React.js, designing normalized database schemas with MongoDB, building robust RESTful microservices with Node.js and Express, and engineering resilient API integrations with Google Gemini AI.
+  </p>
+</div>
+
+<!-- PAGE 7: CHAPTER 1 CONTINUED -->
+<div class="page">
+  <h3 class="sub-section">1.2 Purpose and Objectives of the Report</h3>
+  <p>
+    The primary purpose of this report is to present a comprehensive technical analysis of the design, architectural methodology, algorithmic models, and practical utility of the <strong>CodeQuest</strong> platform. The report aims to detail how full-stack web engineering, algorithmic heuristic models, and generative AI can collectively advance technical learning and recruitment transparency.
+  </p>
+  <p>The core objectives of this report include:</p>
+  <ul>
+    <li>To examine the underlying motivation and systemic fragmentation that led to the creation of CodeQuest.</li>
+    <li>To analyze the conceptual framework, database architecture, and microservices powering the platform.</li>
+    <li>To formulate the mathematical heuristics governing the <strong>Developer Score (0–100)</strong> and the <strong>6-Axis Developer DNA Radar</strong>.</li>
+    <li>To document the practical integration of <strong>Google Gemini 1.5 Flash</strong> for live technical interview readiness gap analysis.</li>
+    <li>To assess the behavioral impact of gamification (XP, level progression, streak freezes, and 1v1 Arena speed battles) on coder retention.</li>
+    <li>To provide actionable recommendations and an architectural blueprint for future academic and commercial expansion.</li>
+  </ul>
+
+  <h3 class="sub-section">1.3 Scope of the Project</h3>
+  <p>
+    The scope of this project encompasses the conceptualization, system design, implementation, and empirical verification of CodeQuest as an end-to-end full-stack platform. The project explores:
+  </p>
+  <ul>
+    <li>Technical design and system architecture integrating MERN stack, external coding APIs, and generative AI.</li>
+    <li>Development of core functional modules: Authentication, Platform Syncing, DNA Radar, Daily Quests, 1v1 Arena Duels, and Public Portfolio Showcase.</li>
+    <li>Implementation of data normalization layers handling heterogeneous third-party payloads from Codeforces, LeetCode, and GitHub.</li>
+    <li>Security protocols including salted password cryptography, signed bearer JWT tokens, and API rate limiting.</li>
+    <li>Evaluation of platform feasibility and performance under cloud deployment on Render and MongoDB Atlas.</li>
+  </ul>
+</div>
+
+<!-- PAGE 8: CHAPTER 1 CONTINUED -->
+<div class="page">
+  <h3 class="sub-section">1.4 Research Methodology</h3>
+  <p>
+    To ensure technical rigor, architectural accuracy, and real-world applicability, this project report draws upon both primary and secondary sources:
+  </p>
+  <ul>
+    <li><strong>Primary Data & Development:</strong> Direct engineering, code profiling, and empirical testing of the CodeQuest repository across client and server layers. Benchmarking API response times, rate-limiting queue behaviors, token security, and database indexing.</li>
+    <li><strong>Secondary Research:</strong> Analysis of competitive programming rating systems (such as Elo and Glicko algorithms utilized by Codeforces), technical hiring bar evaluations published by Tier-1 technology corporations (Google, Amazon, Meta, Microsoft), and peer-reviewed educational research exploring gamification in computer science pedagogy.</li>
+  </ul>
+
+  <h3 class="sub-section">1.5 Contribution of the Project</h3>
+  <p>
+    The proposed project, <strong>CodeQuest — An AI-Enabled Developer Progression and Analytics Platform</strong>, makes several meaningful contributions from both technological and educational perspectives:
+  </p>
+  <p>
+    <strong>First</strong>, the project contributes a <strong>Universal Multi-Platform Ingestion Engine</strong>. Instead of forcing candidates to manage four separate profile links, CodeQuest unifies LeetCode, Codeforces, CodeChef, GeeksforGeeks, and GitHub data into a single verified repository, eliminating resume exaggeration.
+  </p>
+  <p>
+    <strong>Second</strong>, the project introduces the <strong>6-Axis Developer DNA Radar</strong>, which maps raw solved counts into normalized vectors representing Data Structures, Algorithms, Real-World Development, Speed & Grit, Problem Solving, and Math.
+  </p>
+  <p>
+    <strong>Third</strong>, the project pioneers a <strong>Domain-Specific LLM Evaluation Layer</strong> using Google Gemini 1.5 Flash. Rather than generic advice, it delivers company-specific gap analysis tailored to candidate metrics.
+  </p>
+</div>
+
+<!-- PAGE 9: CHAPTER 2 - RELATED WORKS -->
+<div class="page">
+  <h2 class="main-chapter">2. Related Works</h2>
+  <p>
+    Developer tracking, competitive programming judges, and coding evaluation systems have evolved significantly over the past two decades. Early platforms primarily offered isolated text-based compilation, whereas modern systems integrate real-time telemetry, gamification, and artificial intelligence to influence learning consistency. This section presents a chronological review of major platforms and technological developments relevant to CodeQuest.
+  </p>
+
+  <h3 class="sub-section">2.1 Early Web-Based Algorithmic Platforms (2000–2010)</h3>
+  <p>
+    During the early 2000s, automated online judges were developed mainly for collegiate competitions such as ACM-ICPC. Platforms like the <strong>UVa Online Judge</strong>, <strong>Sphere Online Judge (SPOJ)</strong>, and <strong>TopCoder</strong> allowed programmers to submit source code in C++ or Java to be compiled and executed against hidden test suites.
+  </p>
+  <ul>
+    <li>Early systems proved that automated test-case evaluation could replace manual grading in computer science education.</li>
+    <li>Platforms like TopCoder established Elo-based competitive rating systems that dynamically updated after timed matches.</li>
+  </ul>
+  <p>
+    <em>Limitations:</em> These early systems were purely transactional and compiler-focused. They offered no modern visual dashboards, behavioral retention mechanisms, or cross-platform portfolio integration.
+  </p>
+
+  <h3 class="sub-section">2.2 Rise of Modern DSA Platforms and Activity Trackers (2010–2016)</h3>
+  <p>
+    The exponential growth of the global tech industry between 2010 and 2016 shifted software engineering interviews toward standardized algorithmic coding assessments.
+  </p>
+  <ul>
+    <li><strong>LeetCode (2011):</strong> Revolutionized interview preparation by categorizing problems by company tags and difficulty levels (Easy, Medium, Hard).</li>
+    <li><strong>Codeforces & CodeChef:</strong> Emerged as dominant global competitive programming platforms with regular ranked divisions and Elo rating scales.</li>
+    <li><strong>HackerRank (2012):</strong> Introduced standardized skill badges and enterprise screening challenges.</li>
+  </ul>
+  <p>
+    <em>Limitations:</em> Each platform operated strictly as a closed ecosystem. A coder's achievements on Codeforces had zero interoperability with their LeetCode profile.
+  </p>
+</div>
+
+<!-- PAGE 10: CHAPTER 2 CONTINUED -->
+<div class="page">
+  <h3 class="sub-section">2.3 Behavior Change and Gamified Learning Applications (2016–2020)</h3>
+  <p>
+    From 2016 onward, computing education research began heavily investigating <strong>habit formation, gamification, and behavioral encouragement models</strong>.
+  </p>
+  <ul>
+    <li><strong>GitHub Contribution Graph:</strong> Popularized the daily green heatmap square, proving that visual consistency metrics dramatically increase daily active coding.</li>
+    <li><strong>Duolingo Pedagogy:</strong> Demonstrated that streak mechanics, daily quotas, experience points (XP), and league rankings significantly improve long-term learner retention.</li>
+    <li><strong>Codeforces Virtual Contests:</strong> Allowed users to experience timed contest pressures asynchronously.</li>
+  </ul>
+  <p>
+    <em>Limitations:</em> Coding consistency models remained punitive. Missing a single day due to college examinations completely reset streaks to zero, causing frustration and learner abandonment.
+  </p>
+
+  <h3 class="sub-section">2.4 AI-Assisted Evaluation and Code Intelligence Systems (2020–Present)</h3>
+  <p>
+    The emergence of Large Language Models (LLMs) transformed programming education through automated code explanation and contextual reasoning.
+  </p>
+  <ul>
+    <li><strong>GitHub Copilot (2021):</strong> Introduced deep semantic code completion.</li>
+    <li><strong>ChatGPT & Conversational LLMs (2022–Present):</strong> Provided instantaneous code debugging and complexity analysis.</li>
+  </ul>
+  <p>
+    <em>Limitations:</em> While LLMs became powerful coding assistants, existing platforms failed to integrate LLMs with a developer's historical telemetry to evaluate genuine hiring readiness.
+  </p>
+</div>
+
+<!-- PAGE 11: CHAPTER 2 CONTINUED -->
+<div class="page">
+  <h3 class="sub-section">2.5 Holistic Developer Platforms and Gaps in Existing Systems</h3>
+  <p>
+    Current competitive coding and developer portfolio tools fall short in several critical areas when assessed from a holistic perspective:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Feature</th>
+        <th style="width: 35%;">Existing Systems</th>
+        <th style="width: 40%;">Limitations</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Multi-Platform Sync</strong></td>
+        <td>LeetCode, Codeforces, CodeChef</td>
+        <td>Isolated silos; no cross-platform unified profile.</td>
+      </tr>
+      <tr>
+        <td><strong>Developer DNA Profiling</strong></td>
+        <td>Generic submission counters</td>
+        <td>Lacks multidimensional vector mapping of skill.</td>
+      </tr>
+      <tr>
+        <td><strong>AI Interview Readiness</strong></td>
+        <td>Basic static tags</td>
+        <td>No company-specific hiring bar gap analysis.</td>
+      </tr>
+      <tr>
+        <td><strong>Habit Protection</strong></td>
+        <td>Rigid daily streaks</td>
+        <td>Punitive resets; no exam/illness freeze protection.</td>
+      </tr>
+      <tr>
+        <td><strong>Casual Micro-Duels</strong></td>
+        <td>2–3 hour weekend contests</td>
+        <td>Too lengthy for casual daily peer battles.</td>
+      </tr>
+      <tr>
+        <td><strong>Recruiter Showcase</strong></td>
+        <td>Text resumes / GitHub profiles</td>
+        <td>No verified, real-time cross-platform dossier.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>There is a major gap in platforms offering all of the following together:</p>
+  <ul>
+    <li>Real-time multi-platform metric aggregation (LeetCode, CF, CodeChef, GFG, GitHub)</li>
+    <li>Algorithmic 6-axis Developer DNA and unified scoring</li>
+    <li>Domain-specific AI interview readiness evaluations (Google Gemini)</li>
+    <li>Streak freeze habit protection and 1v1 casual speed coding duels</li>
+    <li>Verifiable public developer portfolios and real-time SVG badges</li>
+  </ul>
+  <p>
+    <strong>CodeQuest</strong> aims to fill these gaps by integrating all above capabilities into one comprehensive, modern ecosystem.
+  </p>
+</div>
+
+<!-- PAGE 12: CHAPTER 3 - METHODOLOGY -->
+<div class="page">
+  <h2 class="main-chapter">3. Existing / Proposed Methodology</h2>
+  <p>
+    This section discusses the architectural design, engineering methodologies, and component subsystems proposed for developing <strong>CodeQuest</strong> as a full-stack, AI-assisted developer analytics platform. The section outlines the technical background, existing limitations, proposed subsystem breakdown, system architecture schematic, and operational workflows.
+  </p>
+
+  <h3 class="sub-section">3.1 Background of Technologies Used</h3>
+  
+  <h4 class="nested-sub">3.1.1 MERN Stack Architecture</h4>
+  <p>
+    CodeQuest is engineered using the <strong>MERN (MongoDB, Express.js, React.js, Node.js)</strong> technology stack due to its high throughput, modularity, and rapid prototyping capabilities:
+  </p>
+  <ul>
+    <li><strong>MongoDB:</strong> A NoSQL document-oriented database that stores user profiles, heterogeneous platform statistics, daily activity logs, duels, and quests without rigid table constraints.</li>
+    <li><strong>Express.js:</strong> A minimal and flexible Node.js web application framework providing robust routing, middleware pipelines, and API controllers.</li>
+    <li><strong>React.js (with Vite):</strong> A component-driven frontend library powering dynamic, reactive user interfaces with sub-second hot reload and hardware-accelerated animations.</li>
+    <li><strong>Node.js (ESM):</strong> An event-driven, non-blocking JavaScript runtime environment handling concurrent external API requests efficiently.</li>
+  </ul>
+
+  <div class="diagram-container">
+    <div style="font-weight: bold; margin-bottom: 10px; color: #1e3a8a;">System Architecture Overview</div>
+    <div class="diagram-flow">
+      <div class="diagram-node">React Client<br>(Vite SPA)</div>
+      <div class="diagram-arrow">&harr;</div>
+      <div class="diagram-node">Express API<br>(Node.js)</div>
+      <div class="diagram-arrow">&harr;</div>
+      <div class="diagram-node">MongoDB<br>(Mongoose ODM)</div>
+      <div class="diagram-arrow">&harr;</div>
+      <div class="diagram-node">Gemini AI / APIs<br>(CF, LC, GitHub)</div>
+    </div>
+  </div>
+
+  <h4 class="nested-sub">3.1.2 Cryptographic Authentication & Security</h4>
+  <p>
+    Stateless security is achieved through industry-standard cryptographic libraries:
+  </p>
+  <ul>
+    <li><strong>Bcrypt.js:</strong> Passwords undergo 12 salt rounds of cryptographic one-way hashing before persistence.</li>
+    <li><strong>JSON Web Tokens (JWT):</strong> Upon sign-in, the server issues a signed bearer token with a 7-day expiration.</li>
+    <li><strong>Helmet & Rate Limit:</strong> Shields endpoints from XSS, MIME sniffing, and brute-force login attacks.</li>
+  </ul>
+</div>
+
+<!-- PAGE 13: CHAPTER 3 CONTINUED -->
+<div class="page">
+  <h4 class="nested-sub">3.1.3 Google Gemini AI Integration</h4>
+  <p>
+    CodeQuest integrates Google Gemini 1.5 Flash through an external REST API pipeline. It utilizes:
+  </p>
+  <ul>
+    <li>Structured prompt engineering formatting developer telemetry (solved counts, ratings, difficulty distributions).</li>
+    <li>Native JSON schema response mode (<code>response_mime_type: "application/json"</code>).</li>
+    <li>Fault-tolerant timeout wrappers (<code>AbortSignal.timeout(8000)</code>) with automated fallback to deterministic mathematical heuristics.</li>
+  </ul>
+  <p>The AI module evaluates:</p>
+  <ul>
+    <li>Company-specific interview readiness scores (Google, Meta, Amazon, Microsoft, Startups).</li>
+    <li>Algorithmic strengths demonstrated across platforms.</li>
+    <li>Targeted learning recommendations (e.g., Graph BFS, Dynamic Programming, Tries).</li>
+  </ul>
+
+  <h3 class="sub-section">3.2 Existing Methods for Developer Tracking and Limitations</h3>
+
+  <h4 class="nested-sub">i). Manual Spreadsheet / Notion Logging</h4>
+  <p>
+    Programmers maintain manual Excel sheets to record problem links, topics, and solve dates.<br>
+    <em>Limitations:</em> High friction, tedious manual entries, no automatic synchronization, and no verifiable credibility.
+  </p>
+
+  <h4 class="nested-sub">ii). Isolated Coding Profiles</h4>
+  <p>
+    Developers provide separate links to LeetCode, Codeforces, and GitHub on resumes.<br>
+    <em>Limitations:</em> Fragmented presentation; recruiters cannot quickly grasp candidate strengths in a unified glance.
+  </p>
+
+  <h4 class="nested-sub">iii). Static Scoring Systems</h4>
+  <p>
+    Conventional platforms display raw counters (e.g., "300 problems solved") without weighting difficulty or contest ratings.<br>
+    <em>Limitations:</em> Solving 300 Easy problems appears identical to solving 300 Hard problems, misrepresenting skill.
+  </p>
+</div>
+
+<!-- PAGE 14: CHAPTER 3 CONTINUED -->
+<div class="page">
+  <h4 class="nested-sub">iv). Rigid Streak Mechanisms</h4>
+  <p>
+    Platforms like LeetCode break a user's consistency streak if a single day is missed.<br>
+    <em>Limitations:</em> Punitive design leads to demotivation during university exams, illness, or travel.
+  </p>
+
+  <h3 class="sub-section">3.3 The Need for a New Integrated Methodology</h3>
+  <p>Based on the analysis of existing systems, key gaps include:</p>
+  <ol>
+    <li><strong>Lack of multi-platform consolidation:</strong> No mechanism combines competitive contest ratings with DSA interview solves.</li>
+    <li><strong>Absence of multidimensional skill profiling:</strong> Raw numbers fail to indicate mathematical ability, speed, or practical software development.</li>
+    <li><strong>Lack of generative AI interview guidance:</strong> Static dashboards fail to contextualize user readiness against top tech company bars.</li>
+    <li><strong>Absence of casual multiplayer competitive modes:</strong> Contests are too time-consuming for daily peer engagement.</li>
+  </ol>
+  <p>
+    <strong>CodeQuest fills these gaps</strong> by offering a centralized platform that merges multi-source ingestion, AI analytics, gamified habit protection, and recruiter-ready portfolios.
+  </p>
+
+  <h3 class="sub-section">3.4 Proposed Methodology for CodeQuest</h3>
+  <p>The proposed methodology is divided into six major functional components:</p>
+
+  <h4 class="nested-sub">i). User Authentication and Profile Management</h4>
+  <ul>
+    <li>Secure registration and login using 12-round Bcrypt salting and signed JWT tokens.</li>
+    <li>User data persisted in MongoDB with custom developer titles, college graduation years, and themes.</li>
+  </ul>
+
+  <h4 class="nested-sub">ii). Multi-Platform Data Ingestion Module</h4>
+  <ul>
+    <li>Dedicated microservices poll official public endpoints (e.g., Codeforces <code>user.info</code> with a 2.2-second queue).</li>
+    <li>Standardizes incoming data into solved counts, Easy/Medium/Hard tiers, current ratings, and global ranks.</li>
+  </ul>
+</div>
+
+<!-- PAGE 15: CHAPTER 3 CONTINUED -->
+<div class="page">
+  <h4 class="nested-sub">iii). Algorithmic DNA & Synthesis Engine</h4>
+  <p>
+    Computes a normalized <strong>Developer Score (0–100)</strong> using a balanced multi-factor formula:
+  </p>
+  <p style="text-align: center; font-family: monospace; font-size: 10pt; background: #f1f5f9; padding: 6px;">
+    Score = min(100, round((solved/500 * 35) + (streak/30 * 25) + (platforms/4 * 15) + (activities/100 * 25)))
+  </p>
+  <p>
+    Simultaneously calculates six normalized vectors for the <strong>Developer DNA Radar</strong>:
+  </p>
+  <ul>
+    <li><strong>Data Structures:</strong> Weighted heavily by LeetCode Medium (0.4) and Hard (0.9) solves.</li>
+    <li><strong>Algorithms:</strong> Driven by Codeforces contest rating (rating/18) and contest problem solves.</li>
+    <li><strong>Real-World Dev:</strong> Derived from GitHub public repositories and follower metrics.</li>
+    <li><strong>Speed & Grit:</strong> Evaluated from verified active streaks and total active days.</li>
+    <li><strong>Problem Solving:</strong> Cross-platform solved volume normalization.</li>
+    <li><strong>Math & Logic:</strong> Contest ratings combined with medium-tier mathematical problem sets.</li>
+  </ul>
+
+  <h4 class="nested-sub">iv). Google Gemini AI Interview Readiness Module</h4>
+  <p>
+    Serializes telemetry metrics into structured prompts sent to Gemini 1.5 Flash. It returns:
+  </p>
+  <ul>
+    <li>Company Match Percentages: Google, Meta, Microsoft, Amazon, and Startups.</li>
+    <li>Algorithmic Strengths and Targeted Gaps to close before applying.</li>
+  </ul>
+
+  <h4 class="nested-sub">v). Speed Battle Arena & 1v1 Duel State Machine</h4>
+  <ul>
+    <li>Generates unique 6-character room codes for synchronous 1v1 coding duels.</li>
+    <li>Tracks duel lifecycles (<code>waiting</code> &rarr; <code>active</code> &rarr; <code>completed</code>) with 15-minute countdown timers.</li>
+  </ul>
+
+  <h4 class="nested-sub">vi). Dashboard & Interactive Visualizations</h4>
+  <p>Renders visual insights via Recharts:</p>
+  <ul>
+    <li>6-Axis Polar Radar Chart for Developer DNA.</li>
+    <li>30-Day Activity Area Chart with gradient fills.</li>
+    <li>Yearly 52-week consistency heatmap with level-intensity coloring.</li>
+  </ul>
+</div>
+
+<!-- PAGE 16: CHAPTER 3 CONTINUED -->
+<div class="page">
+  <h3 class="sub-section">3.5 System Architecture (Schematic)</h3>
+  <p style="font-weight: bold; text-align: center;">
+    User &rarr; React Frontend &rarr; Express Backend &rarr; MongoDB Database &rarr; External APIs & Gemini AI &rarr; Dashboard Response
+  </p>
+
+  <h4 class="nested-sub">Schematic Description</h4>
+  <ol>
+    <li><strong>User Interaction Layer (React 18 + Vite):</strong> Users interact with responsive views for Dashboard, Platforms, Readiness, Arena, Goals, and Portfolio.</li>
+    <li><strong>Middleware Layer (Express.js):</strong> Sanitizes inputs via <code>express-validator</code>, guards routes with JWT bearer checks, and enforces rate limits.</li>
+    <li><strong>Database Layer (MongoDB Atlas):</strong> Persists 7 validated collections: Users, PlatformAccounts, Activities, Goals, Portfolios, Duels, and DailyQuests.</li>
+    <li><strong>Integration Layer:</strong> Asynchronously queries Codeforces, LeetCode, GitHub, and Google Gemini 1.5 Flash.</li>
+    <li><strong>Result Layer:</strong> Computes scores and streams normalized JSON telemetry back to client views.</li>
+  </ol>
+
+  <h3 class="sub-section">3.6 Workflow of the Proposed System</h3>
+  <ol>
+    <li>User logs in &rarr; System issues JWT token and fetches user document.</li>
+    <li>User syncs handles &rarr; Microservices fetch external profile data.</li>
+    <li>Backend computes Developer Score and 6-Axis DNA vectors.</li>
+    <li>User opens Readiness &rarr; Gemini AI evaluates company match percentages and gaps.</li>
+    <li>User receives:
+      <ul>
+        <li>Company interview readiness percentages</li>
+        <li>Custom algorithmic strengths and focus areas</li>
+        <li>Daily quest objectives and streak status</li>
+      </ul>
+    </li>
+    <li>Dashboard visualizes interactive radar, area, and heatmap charts.</li>
+  </ol>
+
+  <h3 class="sub-section">3.7 Advantages of Proposed Methodology</h3>
+  <ul>
+    <li>Integrated multi-platform developer identity.</li>
+    <li>Personalized, AI-assisted interview readiness analysis.</li>
+    <li>Scalable, production-ready MERN monorepo architecture.</li>
+    <li>Habit protection via earnable streak freezes.</li>
+    <li>Enhanced visual engagement through Recharts and Framer Motion.</li>
+  </ul>
+
+  <h3 class="sub-section">3.8 Summary</h3>
+  <p>
+    The proposed methodology delivers a <strong>unified, AI-driven developer analytics platform</strong> that bridges the gap between scattered coding practice and industry hiring standards.
+  </p>
+</div>
+
+<!-- PAGE 17: CHAPTER 4 - EXPECTED RESULTS -->
+<div class="page">
+  <h2 class="main-chapter">4. Expected Results</h2>
+  <p>
+    The CodeQuest platform is designed to evolve into a complete digital ecosystem that guides developers toward consistent problem-solving habits through awareness, analytics, and intelligent assistance. Based on the proposed architecture, the following key outcomes are realized:
+  </p>
+
+  <h3 class="sub-section">4.1 A Unified Developer Progression Platform</h3>
+  <p>
+    The primary outcome is the creation of a <strong>single integrated platform</strong> where users can monitor, assess, and showcase their technical growth. Instead of relying on multiple isolated bookmarks, CodeQuest brings all metrics under one accessible, responsive web interface.
+  </p>
+
+  <h3 class="sub-section">4.2 Interactive and Modern User Experience</h3>
+  <p>
+    Using <strong>React.js</strong> and custom CSS design systems, the platform provides a highly responsive, modern interface. Users can transition seamlessly between Dark Cyberpunk and clean Light themes, inspect interactive radar graphs, view 30-day activity trend charts, and participate in 1v1 duels.
+  </p>
+
+  <h3 class="sub-section">4.3 Secure & Personalized User Profiles</h3>
+  <p>Through Bcrypt hashing and JWT bearer authorization, expected outcomes include:</p>
+  <ul>
+    <li>Safe, encrypted login and logout workflows.</li>
+    <li>Protection of user-specific API keys and platform handles.</li>
+    <li>Persistent progress tracking across multiple devices.</li>
+    <li>Personalized title equipping (*Explorer*, *Binary Knight*, *Algorithm Architect*).</li>
+  </ul>
+
+  <h3 class="sub-section">4.4 Effective Consistency & Streak Tracking</h3>
+  <p>Using MERN backend logic, the system tracks daily coding sessions:</p>
+  <ul>
+    <li>Automatic tracking of active streaks and longest streaks.</li>
+    <li>Integration of <strong>Streak Freezes</strong> to preserve consistency during exams.</li>
+    <li>52-week activity heatmap visualization of verified coding days.</li>
+  </ul>
+</div>
+
+<!-- PAGE 18: CHAPTER 4 CONTINUED -->
+<div class="page">
+  <h3 class="sub-section">4.5 AI-Driven Interview Guidance & Company-Specific Readiness</h3>
+  <p>
+    One of the most impactful outcomes is the <strong>Google Gemini AI Readiness Engine</strong>. The module provides:
+  </p>
+  <ul>
+    <li>Accurate match percentages against Google, Meta, Microsoft, Amazon, and Startups.</li>
+    <li>Identification of exact data structure gaps (e.g., Graph BFS, Dynamic Programming).</li>
+    <li>Contextual feedback acting as a 24/7 personal technical interview coach.</li>
+  </ul>
+
+  <h3 class="sub-section">4.6 Scalable and Efficient Backend Performance</h3>
+  <p>Using Node.js and MongoDB Atlas, the platform is engineered to handle:</p>
+  <ul>
+    <li>Concurrent multi-platform API polling without thread blocking.</li>
+    <li>Large volumes of activity logs and historical rating graphs.</li>
+    <li>Rapid in-memory calculation of Developer Scores and DNA radars.</li>
+  </ul>
+
+  <h3 class="sub-section">4.7 Behavioral Impact on Developers</h3>
+  <p>
+    CodeQuest is expected to positively influence student learning behavior, encouraging users to adopt:
+  </p>
+  <ul>
+    <li>Consistent daily problem-solving habits.</li>
+    <li>Balanced practice across both DSA (LeetCode) and Competitive Programming (Codeforces).</li>
+    <li>Active open-source contributions on GitHub.</li>
+  </ul>
+
+  <h3 class="sub-section">4.8 Overall Expected Outcome</h3>
+  <p>In essence, CodeQuest becomes:</p>
+  <ul>
+    <li>A <strong>smart assistant</strong> for technical interview preparation.</li>
+    <li>A <strong>data-driven tool</strong> for habit improvement and streak preservation.</li>
+    <li>A <strong>central hub</strong> for verified recruiter-facing portfolios (`/u/:username`).</li>
+  </ul>
+</div>
+
+<!-- PAGE 19: CHAPTER 4 CONTINUED - ACTIVITIES & TREE -->
+<div class="page">
+  <h3 class="sub-section">4.9 Implementation Timeline & Introduction</h3>
+  <p>
+    The plan of work outlines the step-by-step schedule followed during the development of CodeQuest. Carried out during the academic semester, the timeline focused on requirement analysis, architectural design, component development, API integration, testing, and documentation.
+  </p>
+
+  <h3 class="sub-section">4.10 Summary of Activities</h3>
+  <ol>
+    <li><strong>Requirement Analysis:</strong> Understanding student needs, competitive programming APIs, and technical hiring bars.</li>
+    <li><strong>Technology Study:</strong> Studying MERN stack, JWT authentication, Recharts SVG charting, and Google Gemini REST API.</li>
+    <li><strong>System Design:</strong> Designing MongoDB schemas, REST API routes, and 6-Axis DNA mathematical models.</li>
+    <li><strong>Frontend Development:</strong> Building React components, custom CSS dark/light theme engines, and responsive navigation.</li>
+    <li><strong>Backend Development:</strong> Implementing Express controllers, rate-limited ingestion queues, and Gemini integration.</li>
+    <li><strong>Testing & Debugging:</strong> Unit testing endpoints, debugging token persistence, and styling contrast fixes.</li>
+    <li><strong>Documentation & Report Writing:</strong> Preparing project synopsis, presentation decks, and technical reports.</li>
+  </ol>
+
+  <h4 class="nested-sub">Codebase Directory Structure</h4>
+  <pre class="tree-box">
+CodeQuest/
+├── client/
+│   ├── src/
+│   │   ├── api.js              # Axios instance & JWT Bearer Interceptors
+│   │   ├── App.jsx             # React master router & 10 view controllers
+│   │   ├── main.jsx            # React root mount point
+│   │   └── styles.css          # Design system & dark/light theme engine
+│   ├── package.json            # Client dependencies
+│   └── vite.config.js          # Vite build configuration
+└── server/
+    ├── src/
+    │   ├── app.js              # Express app, synthesis logic & REST routes
+    │   ├── server.js           # Server bootstrapper & Mongoose connection
+    │   ├── models.js           # 7 Mongoose schemas
+    │   └── integrations/       # Ingestion & AI modules
+    │       ├── gemini.service.js      # Gemini 1.5 Flash AI integration
+    │       ├── codeforces.service.js  # Codeforces rate-limited API client
+    │       ├── leetcode.service.js    # LeetCode ingestion service
+    │       └── github.service.js      # GitHub REST syncer
+    └── package.json            # Server dependencies
+  </pre>
+</div>
+
+<!-- PAGE 20: CHAPTER 5 - CONCLUSION -->
+<div class="page">
+  <h2 class="main-chapter">5. Conclusion</h2>
+  <p>
+    The <strong>CodeQuest</strong> project demonstrates how modern full-stack web technologies and generative artificial intelligence can be harmonized to address real-world educational challenges. By building a unified analytics and gamification platform using the MERN stack and Google Gemini AI, the project succeeds in creating an interactive, transparent, and motivating environment that encourages engineering students to adopt consistent coding habits. Throughout the development journey, each phase — from requirement analysis to system design, database modeling, API engineering, and frontend animation — played a crucial role in shaping the final prototype.
+  </p>
+  <p>
+    CodeQuest not only serves as a comprehensive productivity tool for users, but also provided an invaluable hands-on learning experience for the developer. The integration of multi-source APIs with generative AI models strengthened full-stack development skills, asynchronous problem-solving, and clean architectural design.
+  </p>
+
+  <h3 class="sub-section">5.1 Future Scope</h3>
+  <p>CodeQuest has strong potential for future academic and commercial expansion:</p>
+  <ol>
+    <li><strong>Real-Time WebSocket In-Browser Code Editor:</strong> Integrating live code execution sandboxes (such as Monaco Editor and Judge0) inside the Arena duels.</li>
+    <li><strong>Personalized Learning Recommendations:</strong> Using machine learning to curate customized daily problem sets targeting a developer's specific weak vectors.</li>
+    <li><strong>University Placement Dashboard:</strong> Allowing college placement cells to monitor batch-wide interview readiness and identify students needing additional DSA support.</li>
+    <li><strong>Mobile Application Extension:</strong> Building a cross-platform React Native app for real-time duel notifications and daily quest reminders.</li>
+    <li><strong>Integration with Enterprise ATS:</strong> Allowing hiring managers to directly verify candidate problem-solving histories during applicant screening.</li>
+  </ol>
+
+  <h3 class="sub-section">5.2 Scope for Improvement</h3>
+  <p>
+    CodeQuest provides a solid foundation for developer analytics, but can be further refined. The external scraping services can be replaced with official OAuth 2.0 partnerships as platform APIs mature. The Gemini AI prompts can be fine-tuned with candidate submission code snippets for deeper semantic feedback, expanding its impact on software engineering careers.
+  </p>
+</div>
+
+<!-- PAGE 21: CHAPTER 6 - REFERENCES -->
+<div class="page">
+  <h2 class="main-chapter">6. References</h2>
+  <p>
+    The following references and resources were utilized in the conceptualization, research, and development of the CodeQuest project, encompassing official platform documentation, academic papers, and technical specifications:
+  </p>
+
+  <h3 class="sub-section">6.1 Competitive Programming Platforms</h3>
+  <p>
+    <strong>1. Codeforces Official API —</strong><br>
+    Official documentation for competitive programming user profile telemetry, ratings, and contest histories.<br>
+    <a href="https://codeforces.com/apiHelp">https://codeforces.com/apiHelp</a>
+  </p>
+  <p>
+    <strong>2. LeetCode Platform —</strong><br>
+    Technical interview preparation repository, problem difficulty tiers, and contest ranking systems.<br>
+    <a href="https://leetcode.com">https://leetcode.com</a>
+  </p>
+  <p>
+    <strong>3. GitHub REST API —</strong><br>
+    RESTful web services for retrieving public repository commits, contribution metadata, and developer profiles.<br>
+    <a href="https://docs.github.com/en/rest">https://docs.github.com/en/rest</a>
+  </p>
+
+  <h3 class="sub-section">6.2 Research and Best Practices</h3>
+  <p>
+    <strong>1. Gamification in Computer Science Education:</strong><br>
+    Deterding, S., Dixon, D., Khaled, R., & Nacke, L. (2011). <em>"From game design elements to gamefulness: defining gamification."</em> Proceedings of the 15th MindTrek Conference, ACM, pp. 9–15.
+  </p>
+  <p>
+    <strong>2. Rating Systems in Competitive Games:</strong><br>
+    Glickman, M. E. (1999). <em>"Parameter estimation in large dynamic paired comparison experiments."</em> Applied Statistics, 48(3), pp. 377–394.
+  </p>
+  <p>
+    <strong>3. MERN Stack Web Architecture:</strong><br>
+    Banker, K., Bakkum, P., & Verch, S. (2020). <em>MongoDB in Action (2nd Edition).</em> Manning Publications.
+  </p>
+</div>
+
+<!-- PAGE 22: REFERENCES CONTINUED -->
+<div class="page">
+  <h3 class="sub-section">6.3 Industry Facts and Reports</h3>
+  <p>
+    <strong>1. HackerRank — Developer Skills Report:</strong><br>
+    Industry statistics on hiring assessments, technical interview standards, and programming language demand.<br>
+    <a href="https://www.hackerrank.com/research/developer-skills">https://www.hackerrank.com/research/developer-skills</a>
+  </p>
+  <p>
+    <strong>2. Google Cloud — Generative AI Documentation:</strong><br>
+    Specifications for Google Gemini 1.5 Flash, structured JSON mode parameters, and latency benchmarks.<br>
+    <a href="https://ai.google.dev/docs">https://ai.google.dev/docs</a>
+  </p>
+
+  <h3 class="sub-section">6.4 Project Documentation and Submission Sources</h3>
+  <p>
+    <strong>CodeQuest Official Prototype Repository:</strong><br>
+    Full-stack source code, API routes, and presentation assets for the CodeQuest platform.<br>
+    <a href="https://github.com/dubeylavkush120-beep/CodeQuest.git">https://github.com/dubeylavkush120-beep/CodeQuest.git</a>
+  </p>
+
+  <h3 class="sub-section">6.5 Additional Readings and Reports</h3>
+  <ul>
+    <li><em>Full-Stack React Projects</em> — Shama Hoque, Packt Publishing, 2022.</li>
+    <li><em>Web Development with Node and Express</em> — Ethan Brown, O'Reilly Media, 2021.</li>
+    <li><em>RESTful API Design Best Practices</em> — Martin Fowler, ThoughtWorks Architectural Series, 2023.</li>
+    <li><em>Behavioral Design in Software Engineering</em> — International Journal of Human-Computer Studies, 2024.</li>
+    <li><em>Generative AI for Technical Education</em> — IEEE Computer Society Magazine, 2025.</li>
+  </ul>
+</div>
+
+</body>
+</html>

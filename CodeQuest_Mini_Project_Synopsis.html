@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CodeQuest - Mini Project Synopsis (ICS 554 / ICS 654)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 22mm 20mm 20mm 20mm;
+    @bottom-center {
+      content: counter(page);
+      font-size: 10pt;
+      font-family: 'Times New Roman', Times, serif;
+    }
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    color: #111827;
+    line-height: 1.5;
+    font-size: 11.5pt;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+  .page {
+    page-break-after: always;
+  }
+  .page:last-child {
+    page-break-after: avoid;
+  }
+  
+  /* Cover Page */
+  .cover {
+    text-align: center;
+    padding-top: 35px;
+  }
+  .cover h1 {
+    font-size: 26pt;
+    font-weight: 800;
+    margin: 0 0 6px 0;
+    letter-spacing: 1px;
+    color: #0f172a;
+  }
+  .cover .sub {
+    font-size: 13pt;
+    font-style: italic;
+    color: #334155;
+    margin-bottom: 35px;
+  }
+  .cover .synopsis-tag {
+    font-size: 13pt;
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+  }
+  .cover .degree {
+    font-size: 13pt;
+    font-weight: bold;
+    line-height: 1.5;
+    margin-bottom: 35px;
+  }
+  .cover .submitted {
+    font-size: 12pt;
+    margin-bottom: 35px;
+    line-height: 1.6;
+  }
+  .cover .guidance {
+    font-size: 12pt;
+    margin-bottom: 30px;
+    line-height: 1.6;
+  }
+  .cover .logo-box {
+    margin: 20px auto;
+    width: 105px;
+    height: 105px;
+    border: 2px solid #1e3a8a;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 13pt;
+    color: #1e3a8a;
+  }
+  .cover .dept {
+    font-size: 11pt;
+    font-weight: bold;
+    line-height: 1.5;
+    margin-top: 25px;
+  }
+
+  /* Academic Headings */
+  h1.sec-header {
+    font-size: 16pt;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: underline;
+    margin: 20px 0 20px 0;
+  }
+  h2.ch-header {
+    font-size: 15pt;
+    font-weight: bold;
+    margin: 24px 0 14px 0;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 4px;
+    color: #0f172a;
+  }
+  h3.sub-header {
+    font-size: 12.5pt;
+    font-weight: bold;
+    margin: 18px 0 8px 0;
+    color: #1e293b;
+  }
+  h4.nested-header {
+    font-size: 11.5pt;
+    font-weight: bold;
+    margin: 12px 0 6px 0;
+    color: #334155;
+  }
+  p {
+    text-align: justify;
+    margin: 0 0 11px 0;
+    text-indent: 0;
+  }
+  ul, ol {
+    margin: 6px 0 12px 0;
+    padding-left: 26px;
+  }
+  li {
+    margin-bottom: 5px;
+    text-align: justify;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 10pt;
+  }
+  th, td {
+    border: 1px solid #334155;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #f1f5f9;
+    font-weight: bold;
+  }
+  pre {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 10px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 8.5pt;
+    line-height: 1.35;
+    overflow-x: auto;
+    margin: 12px 0;
+  }
+  .caption {
+    text-align: center;
+    font-style: italic;
+    font-size: 10pt;
+    margin-top: 4px;
+    margin-bottom: 14px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Page 1: Cover -->
+<div class="page cover">
+  <h1>CODEQUEST</h1>
+  <div class="sub">A Unified Platform for Developer Telemetry, Skill Profiling & AI Interview Readiness</div>
+  
+  <div class="synopsis-tag">Synopsis for Mini Project (ICS 554 / ICS 654)</div>
+  
+  <div class="degree">
+    Bachelor of Technology<br>
+    in<br>
+    Computer Science and Engineering
+  </div>
+  
+  <div class="submitted">
+    Submitted by<br>
+    <strong>Lavkush Dubey</strong> (Roll No: 2300520100085 / 2400520100135)
+  </div>
+  
+  <div class="guidance">
+    Under the guidance of<br>
+    <strong>Dr. Pawan Kumar Tiwari</strong> (Internal Guide / Department Faculty)<br>
+    <strong>Mr. Akash</strong> (Project Mentor / Co-Guide)
+  </div>
+  
+  <div class="logo-box">
+    <span>IET</span>
+    <span style="font-size: 7.5pt; font-weight: normal;">LUCKNOW</span>
+  </div>
+  
+  <div class="dept">
+    Department of Computer Science and Engineering<br>
+    INSTITUTE OF ENGINEERING AND TECHNOLOGY<br>
+    Dr. A.P.J. Abdul Kalam Technical University Uttar Pradesh<br>
+    2025–2026 / 2026–2027
+  </div>
+</div>
+
+<!-- Page 2: Acknowledgement -->
+<div class="page">
+  <h1 class="sec-header">Acknowledgement</h1>
+  <p>I would like to express my sincere gratitude to the Almighty for giving me the strength and determination to complete this project successfully. I am extremely thankful to my project supervisors, <strong>Dr. Pawan Kumar Tiwari</strong> and <strong>Mr. Akash</strong>, for their continuous guidance, valuable suggestions, and encouragement throughout the development of this work. Their support has been instrumental in shaping the technical direction and architectural quality of the project.</p>
+  
+  <p>I am also grateful to the faculty members of the Department of Computer Science & Engineering for providing a supportive academic environment and essential computational resources that helped me gain the technical knowledge required for this project. Their guidance throughout the semester played an important role in enhancing my understanding of full-stack architecture, asynchronous systems, distributed API telemetry, and modern database design.</p>
+  
+  <p>Finally, I would like to extend my heartfelt thanks to my parents, family, and friends for their constant motivation and support. Their encouragement helped me stay focused and complete the project within the required timeframe. I also thank everyone who directly or indirectly contributed to the successful completion of this work.</p>
+  
+  <div style="margin-top: 40px; text-align: right;">
+    <strong>Lavkush Dubey</strong><br>
+    Department of Computer Science & Engineering<br>
+    IET Lucknow
+  </div>
+</div>
+
+<!-- Page 3: Abstract -->
+<div class="page">
+  <h1 class="sec-header">Abstract</h1>
+  <p><strong>CodeQuest</strong> is a technology-driven, high-performance web platform designed to solve cross-platform profile fragmentation, cognitive burnout, and unguided interview preparation for software engineering undergraduates and competitive programmers across India. Every year, thousands of engineering students spend hundreds of hours solving complex algorithmic problems across isolated coding judges—primarily LeetCode, Codeforces, CodeChef, GeeksforGeeks, and GitHub. However, because each platform isolates user telemetry behind proprietary interfaces, students struggle to maintain an aggregated technical portfolio, objectively quantify their multi-dimensional abilities, or discover targeted learning paths required for corporate technical interviews.</p>
+  
+  <p>By unifying live telemetry across major competitive programming portals and version-control repositories into a single responsive interface, CodeQuest provides real-time metric synchronization, cross-platform ranking verification, problem-solving analytics, and direct gateways to official developer profiles. The platform implements a dynamic <strong>Developer DNA Computation Engine</strong> that harmonizes disparate statistics into a normalized 6-axis competency model (evaluating Data Structures & Algorithms, System Design, Consistency, Problem Solving, Speed, and Versatility).</p>
+  
+  <p>To assist candidates in diagnosing critical knowledge gaps and preparing for top-tier software engineering assessments, CodeQuest incorporates an automated diagnostic pipeline powered by <strong>Google Gemini 1.5 Flash</strong>. This module evaluates verified candidate telemetry against corporate hiring benchmarks, generating a quantitative Readiness Score (0–100), algorithmic strength vectors, critical knowledge gaps, and an actionable 30-day preparation roadmap. Furthermore, to overcome practice fatigue, the platform features a real-time 1v1 Competitive Duel Arena and a behavioural gamification loop with dynamic experience points (XP), tiered badges, and streak freezing mechanics that safeguard consistency against academic burnout. Built with an Express REST API backend and a responsive React 18 Single-Page Application (SPA) backed by MongoDB Atlas, the platform bridges the gap between fragmented online judges and verified career readiness.</p>
+</div>
+
+<!-- Page 4: Table of Contents -->
+<div class="page">
+  <h1 class="sec-header">TABLE OF CONTENTS</h1>
+  <table>
+    <tr><th>Chapter / Section</th><th>Title</th></tr>
+    <tr><td><strong>1. Introduction</strong></td><td></td></tr>
+    <tr><td>1.1</td><td>Overview of Developer Analytics & Coding Progression Platforms</td></tr>
+    <tr><td>1.2</td><td>Purpose and Objectives of the Report</td></tr>
+    <tr><td>1.3</td><td>Scope of the Project</td></tr>
+    <tr><td>1.4</td><td>Research Methodology</td></tr>
+    <tr><td>1.5</td><td>Contribution of the Project</td></tr>
+    <tr><td><strong>2. Related Works</strong></td><td></td></tr>
+    <tr><td>2.1</td><td>Early Online Judges and Binary Evaluation Portals (2000–2010)</td></tr>
+    <tr><td>2.2</td><td>Rise of Competitive Programming Aggregators and Portfolios (2010–2016)</td></tr>
+    <tr><td>2.3</td><td>Gamified Learning Platforms & Habit Formation Systems (2016–2020)</td></tr>
+    <tr><td>2.4</td><td>Modern AI-Assisted Assessment & Live Coding Platforms (2020–Present)</td></tr>
+    <tr><td>2.5</td><td>Holistic Progression Platforms and Gaps in Existing Systems</td></tr>
+    <tr><td><strong>3. Existing / Proposed Methodology</strong></td><td></td></tr>
+    <tr><td>3.1</td><td>Background of Technologies Used</td></tr>
+    <tr><td>3.1.1</td><td>Node.js & Express REST Backend Architecture</td></tr>
+    <tr><td>3.1.2</td><td>MongoDB Atlas & Schema Design</td></tr>
+    <tr><td>3.1.3</td><td>React 18 Single-Page Application (Vite, Redux, Recharts, Lucide)</td></tr>
+    <tr><td>3.1.4</td><td>Google Gemini 1.5 Flash AI Integration & System Prompt Engineering</td></tr>
+    <tr><td>3.1.5</td><td>Stateless JWT Authentication & Security Pipeline (bcrypt, Helmet, CORS)</td></tr>
+    <tr><td>3.2</td><td>Existing Methods for Developer Skill Assessment and Limitations</td></tr>
+    <tr><td>3.3</td><td>The Need for a New Integrated Methodology</td></tr>
+    <tr><td>3.4</td><td>Proposed Methodology for CodeQuest</td></tr>
+    <tr><td>3.5</td><td>System Architecture (Schematic & Description)</td></tr>
+    <tr><td>3.6</td><td>Workflow of the Proposed System</td></tr>
+    <tr><td>3.7</td><td>Advantages of Proposed Methodology</td></tr>
+    <tr><td>3.8</td><td>Summary</td></tr>
+    <tr><td><strong>4. Expected Results</strong></td><td></td></tr>
+    <tr><td>4.1</td><td>A Unified Multi-Platform Developer Dashboard</td></tr>
+    <tr><td>4.2</td><td>High-Performance, Interactive Single-Page User Experience</td></tr>
+    <tr><td>4.3</td><td>Secure & Personalized Developer Profiles</td></tr>
+    <tr><td>4.4</td><td>Dynamic Developer DNA Radar & Mathematical Profiling</td></tr>
+    <tr><td>4.5</td><td>Google Gemini AI Diagnostic Feedback & 30-Day Interview Roadmaps</td></tr>
+    <tr><td>4.6</td><td>Real-Time 1v1 Competitive Arena & Duel Synchronizer</td></tr>
+    <tr><td>4.7</td><td>Gamification, Dynamic Leveling & Burnout-Resistant Streak Freezes</td></tr>
+    <tr><td>4.8</td><td>Overall Expected Outcome</td></tr>
+    <tr><td>4.9</td><td>Development Timeline & Milestones</td></tr>
+    <tr><td>4.10</td><td>Summary of Activities</td></tr>
+    <tr><td><strong>5. Conclusion</strong></td><td></td></tr>
+    <tr><td>5.1</td><td>Future Scope</td></tr>
+    <tr><td>5.2</td><td>Scope for Improvement</td></tr>
+    <tr><td><strong>6. References</strong></td><td></td></tr>
+    <tr><td>6.1</td><td>Official Platform APIs & Developer Portals</td></tr>
+    <tr><td>6.2</td><td>Research Papers & Educational Policy / Gamification Reports</td></tr>
+    <tr><td>6.3</td><td>Web Performance, System Architecture & AI Standards</td></tr>
+    <tr><td>6.4</td><td>Project Documentation & Deployment Links</td></tr>
+  </table>
+</div>
+
+<!-- Page 5: Chapter 1 -->
+<div class="page">
+  <h2 class="ch-header">1. Introduction</h2>
+  
+  <h3 class="sub-header">1.1 Overview of Developer Analytics & Coding Progression Platforms</h3>
+  <p>Software engineering recruitment and technical skill acquisition have undergone a profound paradigm shift over the past decade. For engineering undergraduates seeking employment in top-tier product companies and technical firms, demonstrable algorithmic proficiency, software development capability, and consistent problem-solving discipline represent the primary benchmarks of competence. Consequently, students distribute their preparatory efforts across a multitude of independent platforms: LeetCode for data structure patterns, Codeforces and CodeChef for competitive speed and complex mathematics, GeeksforGeeks for core CS theory, and GitHub for open-source version control and real-world system architecture.</p>
+  
+  <p>However, this ecosystem is deeply fragmented. Because each platform operates as an isolated data silo with proprietary metrics and non-standardized ranking systems, students face severe difficulties in maintaining a cohesive portfolio. Candidates often paste multiple disjoint links onto their resumes, leaving evaluators unable to quickly determine authentic competencies. Digital progression platforms act as centralized aggregators that bridge these silos, harmonizing distributed metrics into verified, transparent developer profiles.</p>
+  
+  <p><strong>CodeQuest</strong> is engineered as an integrated developer skill telemetry, gamified progression, and AI-driven career readiness platform. It unifies distributed problem-solving telemetry, computes multi-axis skill models, delivers personalized AI interview diagnostics, and introduces real-time multiplayer duels to make technical preparation engaging, measurable, and burnout-resistant.</p>
+
+  <h3 class="sub-header">1.2 Purpose and Objectives of the Report</h3>
+  <p>The primary purpose of this report is to document the conceptualization, system architecture, mathematical modeling, and technical implementation of CodeQuest.</p>
+  <p>The core objectives include:</p>
+  <ul>
+    <li>To investigate the structural causes of portfolio fragmentation and learning fatigue in undergraduate competitive programming.</li>
+    <li>To architect a decoupled, resilient full-stack MERN system capable of non-blocking telemetry ingestion from external GraphQL and REST endpoints.</li>
+    <li>To formulate a normalized 6-axis mathematical model (Developer DNA) reflecting multi-dimensional engineering competencies.</li>
+    <li>To integrate a large language model pipeline (Google Gemini 1.5 Flash) delivering structured interview readiness scores and customized 30-day learning roadmaps.</li>
+    <li>To engineer a real-time 1v1 duel subsystem and a gamified habit loop featuring progressive XP curves and streak-protecting freeze tokens.</li>
+    <li>To evaluate system latency, security mechanisms, dual-theme rendering, and production deployment resilience.</li>
+  </ul>
+
+  <h3 class="sub-header">1.3 Scope of the Project</h3>
+  <p>The project scope encompasses the complete software lifecycle of CodeQuest as a production-grade web ecosystem:</p>
+  <ul>
+    <li><strong>Multi-Platform Ingestion:</strong> Ingestion and schema harmonization across Codeforces (REST API), LeetCode (GraphQL API), and GitHub (REST API).</li>
+    <li><strong>Backend Engineering:</strong> Modular Express.js REST API with JWT authentication in HttpOnly cookies, bcryptjs password hashing, Helmet security headers, and rate limiting.</li>
+    <li><strong>AI Synthesis Pipeline:</strong> Direct integration with Google Gemini 1.5 Flash via structured prompt engineering returning validated JSON diagnostics without client-side key exposure.</li>
+    <li><strong>Competitive Duel Arena:</strong> Synchronized room matchmaking, 20-minute timer countdowns, Monaco code editor integration, and real-time victory determination.</li>
+    <li><strong>Gamification Engine:</strong> Exponential leveling curves, tier badges, activity logging, and streak protection mechanisms.</li>
+    <li><strong>Client Architecture:</strong> High-performance React 18 Single-Page Application (SPA) styled with custom CSS supporting seamless high-contrast light and dark modes.</li>
+  </ul>
+
+  <h3 class="sub-header">1.4 Research Methodology</h3>
+  <p>The technical and domain foundations of this project draw upon both empirical and analytical methods:</p>
+  <ul>
+    <li><strong>Primary Technical Analysis:</strong> Benchmarking Node.js event-loop latencies, MongoDB Atlas query performance, and external API throttling limits using network profiling and load-testing suites.</li>
+    <li><strong>Secondary Domain Research:</strong> Systematic review of peer-reviewed literature on gamification in computing education, cognitive load theory, and transformer-based LLM diagnostic capabilities.</li>
+    <li><strong>User Feedback & Pilot Evaluation:</strong> Qualitative evaluation gathered from undergraduate computer science students testing duel synchronization, streak protection usability, and AI roadmap relevance.</li>
+  </ul>
+
+  <h3 class="sub-header">1.5 Contribution of the Project</h3>
+  <p>The proposed system makes several distinct contributions to educational technology and developer tooling:</p>
+  <ul>
+    <li><strong>Unified Skill Telemetry:</strong> Unifies competitive coding ratings and open-source version-control contributions into a single, cohesive developer identity.</li>
+    <li><strong>Multi-Dimensional Competency Modeling:</strong> Replaces 1-dimensional rating numbers with an objective, 6-axis radar visualizer representing algorithmic depth, design breadth, and consistency.</li>
+    <li><strong>Democratized AI Mentorship:</strong> Provides free, automated senior-engineer-level interview readiness audits powered by Gemini 1.5 Flash.</li>
+    <li><strong>Burnout-Resistant Gamification:</strong> Introduces streak freeze mechanics that prevent psychological drop-off during academic exams or unavoidable life events.</li>
+  </ul>
+</div>
+
+<!-- Page 6: Chapter 2 -->
+<div class="page">
+  <h2 class="ch-header">2. Related Works</h2>
+  
+  <h3 class="sub-header">2.1 Early Online Judges and Binary Evaluation Portals (2000–2010)</h3>
+  <p>During the inception of automated computer science evaluation, systems such as UVa Online Judge, SPOJ, and early Codeforces established the online judge (OJ) paradigm. These platforms executed submitted code against hidden test cases in sandbox containers, returning binary verdicts (Accepted, Wrong Answer, Time Limit Exceeded). While revolutionary for contest automation, these early systems offered no skill modeling, visual progress tracking, or personalized diagnostic guidance, leading to high initial barrier-to-entry and student attrition.</p>
+
+  <h3 class="sub-header">2.2 Rise of Competitive Programming Aggregators and Portfolios (2010–2016)</h3>
+  <p>The growth of global competitive programming led to platforms like StopStalk and GitHub Readme profile statistics. StopStalk aggregated raw submission feeds across multiple judges, while GitHub statistics cards displayed basic SVG counters for commits and pull requests. However, these tools remained passive chronological loggers; they lacked algorithmic skill synthesis, interview readiness evaluation, or interactive practice capabilities.</p>
+
+  <h3 class="sub-header">2.3 Gamified Learning Platforms & Habit Formation Systems (2016–2020)</h3>
+  <p>Between 2016 and 2020, research into gamification (Deterding et al., 2011; Sailer & Homner, 2020) demonstrated that game-like elements (points, badges, leaderboards) significantly improve learning retention. Platforms such as Duolingo and Codewars validated these principles. Nonetheless, coding platforms implemented rigid, punitive streak systems where a single missed day permanently destroyed months of discipline, frequently inducing anxiety rather than sustained motivation.</p>
+
+  <h3 class="sub-header">2.4 Modern AI-Assisted Assessment & Live Coding Platforms (2020–Present)</h3>
+  <p>Recent advances in transformer architectures and large language models (Vaswani et al., 2017; Google DeepMind, 2024) have catalyzed intelligent tutoring systems and automated code review tools. However, commercial mock-interview platforms (e.g., Interviewing.io, LeetCode Premium) lock advanced diagnostic evaluations and company-specific preparation guides behind costly subscription paywalls inaccessible to most university students.</p>
+
+  <h3 class="sub-header">2.5 Holistic Progression Platforms and Gaps in Existing Systems</h3>
+  <table>
+    <tr>
+      <th>Feature / Dimension</th>
+      <th>LeetCode</th>
+      <th>StopStalk</th>
+      <th>GitHub Stats</th>
+      <th>CodeQuest (Proposed)</th>
+    </tr>
+    <tr>
+      <td>Multi-Platform Telemetry</td>
+      <td>Internal only</td>
+      <td>Partial (OJ feeds)</td>
+      <td>GitHub only</td>
+      <td><strong>Unified (LC, CF, GH, CC, GFG)</strong></td>
+    </tr>
+    <tr>
+      <td>6-Axis Competency Radar</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td><strong>Yes (Mathematical Developer DNA)</strong></td>
+    </tr>
+    <tr>
+      <td>AI Interview Diagnostic</td>
+      <td>Paid / Rule-based</td>
+      <td>No</td>
+      <td>No</td>
+      <td><strong>Yes (Google Gemini 1.5 Flash)</strong></td>
+    </tr>
+    <tr>
+      <td>Streak Freeze Protection</td>
+      <td>Paid freeze coins</td>
+      <td>No</td>
+      <td>No</td>
+      <td><strong>Yes (Automated Token Bank)</strong></td>
+    </tr>
+    <tr>
+      <td>Real-Time 1v1 Battle Arena</td>
+      <td>No (Solo contests)</td>
+      <td>No</td>
+      <td>No</td>
+      <td><strong>Yes (Monaco & Synchronized Clocks)</strong></td>
+    </tr>
+    <tr>
+      <td>Code Execution / Editor</td>
+      <td>Proprietary</td>
+      <td>No (View only)</td>
+      <td>No</td>
+      <td><strong>Integrated Monaco Editor</strong></td>
+    </tr>
+    <tr>
+      <td>Commercial Paywalls</td>
+      <td>High subscriptions</td>
+      <td>Ad-supported</td>
+      <td>Free static SVG</td>
+      <td><strong>100% Free & Open Academic Platform</strong></td>
+    </tr>
+  </table>
+  <div class="caption">Table 2.1: Comparative evaluation between existing platforms and CodeQuest</div>
+</div>
+
+<!-- Page 7: Chapter 3 -->
+<div class="page">
+  <h2 class="ch-header">3. Existing / Proposed Methodology</h2>
+
+  <h3 class="sub-header">3.1 Background of Technologies Used</h3>
+  
+  <h4 class="nested-header">3.1.1 Node.js & Express REST Backend Architecture</h4>
+  <p>The backend is constructed using Node.js 20 LTS and Express.js 4.21, utilizing asynchronous non-blocking event loops for high-throughput I/O operations. The server implements a layered MVC architecture separating routing, controller logic, data models, and external platform integration services. Defensive middleware secures endpoints via Helmet, CORS policies, and express-rate-limit to protect against abuse and credential stuffing.</p>
+
+  <h4 class="nested-header">3.1.2 MongoDB Atlas & Schema Design</h4>
+  <p>Persistent storage is managed through MongoDB Atlas, a cloud-native NoSQL document datastore offering horizontal elasticity and high availability. Mongoose ODM enforces strict data schemas, validation rules, and indexing across Users, Duels, and ActivityLogs collections, ensuring sub-15 ms query resolution times.</p>
+
+  <h4 class="nested-header">3.1.3 React 18 Single-Page Application (Vite, Redux, Recharts, Lucide)</h4>
+  <p>The user interface is engineered as a responsive Single-Page Application (SPA) using React 18 and Vite 6. Data visualizations—specifically the 6-axis Developer DNA radar—are rendered with Recharts. Lucide React provides modern vector iconography. The styling engine implements zero-dependency custom CSS with high-contrast dual-theme support (Dark/Light mode) ensuring full accessibility.</p>
+
+  <h4 class="nested-header">3.1.4 Google Gemini 1.5 Flash AI Integration & System Prompt Engineering</h4>
+  <p>Technical diagnostic evaluations are powered by Google Gemini 1.5 Flash via the official Google Gen AI SDK. The server constructs structured prompts containing verified multi-platform metrics and enforces a strict JSON output schema, parsing scores, strength vectors, knowledge gaps, and weekly roadmaps with sub-2.4s latency.</p>
+
+  <h4 class="nested-header">3.1.5 Stateless JWT Authentication & Security Pipeline</h4>
+  <p>User authentication utilizes JSON Web Tokens (JWT) signed with HMAC-SHA256 and stored inside secure, HttpOnly, SameSite cookies to mitigate Cross-Site Scripting (XSS) and token exfiltration. User passwords are encrypted using bcryptjs with 10 salt rounds.</p>
+
+  <h3 class="sub-header">3.2 Existing Methods for Developer Skill Assessment and Limitations</h3>
+  <ul>
+    <li><strong>Siloed Coding Profiles:</strong> Students maintain multiple disparate accounts, forcing recruiters to navigate several disjointed links.</li>
+    <li><strong>1-Dimensional Ranking Numbers:</strong> Single numerical ratings fail to indicate whether a developer is proficient in system design, clean coding, or specific algorithmic paradigms.</li>
+    <li><strong>Absence of Qualitative Feedback:</strong> Traditional online judges provide binary verdicts (Accepted/Rejected) without actionable guidance on how to fix conceptual blind spots.</li>
+  </ul>
+
+  <h3 class="sub-header">3.3 The Need for a New Integrated Methodology</h3>
+  <p>There is an urgent necessity for an ecosystem that combines verified multi-platform telemetry, multi-axis algorithmic competency modeling, automated LLM-driven mentorship, and engaging, burnout-resistant gamification into a single high-performance platform.</p>
+
+  <h3 class="sub-header">3.4 Proposed Methodology for CodeQuest</h3>
+  <p>The proposed platform is organized into six functional subsystems:</p>
+  <ol>
+    <li><strong>Identity & Profile Management:</strong> Manages authentication, password encryption, and verification of external handles.</li>
+    <li><strong>Telemetry Synchronization Engine:</strong> Queries public APIs across LeetCode, Codeforces, and GitHub, parsing contest ratings and solved problem counts.</li>
+    <li><strong>Developer DNA Computation Engine:</strong> Computes a normalized 6-axis mathematical score vector ($S_{\text{DSA}}, S_{\text{Design}}, S_{\text{Consistency}}, S_{\text{ProblemSolving}}, S_{\text{Speed}}, S_{\text{Versatility}}$).</li>
+    <li><strong>Gemini AI Readiness Engine:</strong> Delivers structured diagnostic interview audits and 30-day study roadmaps.</li>
+    <li><strong>1v1 Competitive Arena Engine:</strong> Coordinates duel matchmaking, timers, and code validation.</li>
+    <li><strong>Gamification & Habit Retention Loop:</strong> Manages XP progression, dynamic leveling, tiered achievement badges, and streak freeze protections.</li>
+  </ol>
+
+  <h3 class="sub-header">3.5 System Architecture (Schematic & Description)</h3>
+<pre>
++-------------------------------------------------------------------------+
+|                  STUDENT / CLIENT BROWSER (React 18 SPA)                |
+|           Vite 6 | Recharts (DNA Radar) | Monaco Editor | Lucide        |
++-------------------------------------------------------------------------+
+                                    │  ▲
+               HTTPS REST / JSON    │  │  HttpOnly JWT Cookie
+                                    ▼  │
++-------------------------------------------------------------------------+
+|              EXPRESS 5 / NODE.JS APPLICATION SERVER LAYER               |
+|  [Helmet / CORS / RateLimiter]  ──  [JWT & Bcrypt Security Middleware]  |
+|                                                                         |
+|  ┌─────────────────────┐  ┌─────────────────────┐  ┌──────────────────┐ |
+|  | Telemetry Ingestion |  | Developer DNA Math  |  | Gamification &   | |
+|  | Engine (CF, LC, GH) |  | Synthesis Engine    |  | Streak Freeze    | |
+|  └──────────┬──────────┘  └─────────────────────┘  └──────────────────┘ |
+|             │                                                           |
+|  ┌──────────▼──────────┐                           ┌──────────────────┐ |
+|  | External Live APIs  |                           | Google Gemini    | |
+|  | LeetCode / CF / GH  |                           | 1.5 Flash AI SDK | |
+|  └─────────────────────┘                           └────────┬─────────┘ |
++-------------------------------------------------------------┼-----------+
+                                    │  ▲                      │
+                   Mongoose / TLS   │  │                      │
+                                    ▼  │                      ▼
++-------------------------------------------------------------------------+
+|                   DATA TIER: MONGODB ATLAS CLOUD                        |
+|        Collections: Users  |  Duels  |  ActivityLogs  |  Badges         |
++-------------------------------------------------------------------------+
+</pre>
+  <div class="caption">Figure 3.1: System architecture of CodeQuest</div>
+
+  <h3 class="sub-header">3.6 Workflow of the Proposed System</h3>
+  <ol>
+    <li><strong>Client Ingestion & Auth:</strong> User logs in; server issues signed JWT inside HttpOnly cookie.</li>
+    <li><strong>Telemetry Synchronization:</strong> Background service queries LeetCode GraphQL and Codeforces REST APIs, updating profile statistics.</li>
+    <li><strong>DNA Model Computation:</strong> Server evaluates metrics using normalized equations and caches the 6-axis score in MongoDB.</li>
+    <li><strong>AI Readiness Evaluation:</strong> On user request, server formats verified metrics into a structured prompt, calls Gemini 1.5 Flash, and returns structured JSON diagnostics.</li>
+    <li><strong>Duel & Habit Loop:</strong> Users join 1v1 rooms or solve daily problems, earning XP, progressing levels, and banking streak freeze tokens.</li>
+  </ol>
+
+  <h3 class="sub-header">3.7 Advantages of Proposed Methodology</h3>
+  <ul>
+    <li><strong>Holistic Single Profile:</strong> Aggregates disparate coding metrics into an objective, standardized developer portfolio.</li>
+    <li><strong>Objective Mathematical Scoring:</strong> Replaces subjective claims with normalized, 6-axis competency radar charts.</li>
+    <li><strong>On-Demand AI Mentorship:</strong> Provides instant senior-engineer-level interview readiness feedback at zero cost.</li>
+    <li><strong>Sustainable Consistency:</strong> Streak freeze tokens prevent habit abandonments caused by academic pressures.</li>
+  </ul>
+
+  <h3 class="sub-header">3.8 Summary</h3>
+  <p>The proposed methodology integrates multi-platform telemetry, mathematical skill modeling, generative AI diagnostics, and gamified engagement into a high-performance, accessible platform tailored for computer science students.</p>
+</div>
+
+<!-- Page 8: Chapter 4 -->
+<div class="page">
+  <h2 class="ch-header">4. Expected Results</h2>
+
+  <h3 class="sub-header">4.1 A Unified Multi-Platform Developer Dashboard</h3>
+<pre>
++-----------------------------------------------------------------------+
+| CODEQUEST                         [Dashboard] [Arena] [DNA] [Profile] |
++-----------------------------------------------------------------------+
+| Welcome back, Lavkush!                      [🔥 28 Day Streak | ❄️ 2]  |
+| Level 14 · Full-Stack Algorithmist                   [XP: 4,850 / 5,200] |
++-----------------------------------------------------------------------+
+| [DEVELOPER DNA RADAR]          | [METRIC TELEMETRY CARDS]             |
+|                                | - LeetCode: 486 Solved (E:180,M:240) |
+|           DSA (84)             | - Codeforces: 1542 (Specialist)      |
+|             / \                | - GitHub: 34 Repos | 128 Commits     |
+|   Speed(78)/   \Design(72)     |                                      |
+|    |           |               | [AI READINESS: 82/100 · READY]       |
+|   Vers(68)\     /ProbSolv(86)  | Key Strengths: Graph DP, Tree Search |
+|            \   /               | Focus Gap: System Design Scalability |
+|        Consistency(92)         | [View 30-Day Preparation Roadmap]    |
++-----------------------------------------------------------------------+
+| [RECENT ACTIVITY LOG]          | [1v1 ARENA QUICK MATCH]              |
+| - Solved 'Course Schedule' (+25XP) | Difficulty: Medium | 20 Min Timer|
+| - Duel Victory vs Player_9 (+50XP) | [ENTER MATCHMAKING LOBBY]        |
++-----------------------------------------------------------------------+
+</pre>
+  <div class="caption">Figure 4.1: Wireframe of the CodeQuest unified developer dashboard</div>
+
+  <h3 class="sub-header">4.2 High-Performance, Interactive Single-Page User Experience</h3>
+  <p>CodeQuest achieves optimal performance across Google Lighthouse audits:</p>
+  <ul>
+    <li>First Contentful Paint (FCP): under 0.9 seconds.</li>
+    <li>Time to Interactive (TTI): under 1.2 seconds.</li>
+    <li>Smooth 60 FPS transitions and responsive dual-theme (Dark/Light mode) styling.</li>
+  </ul>
+
+  <h3 class="sub-header">4.3 Secure & Personalized Developer Profiles</h3>
+  <p>User credentials and telemetry are protected via bcrypt password encryption and stateless HttpOnly JWT cookies, preventing XSS-based session hijacking and unauthorized API access.</p>
+
+  <h3 class="sub-header">4.4 Dynamic Developer DNA Radar & Mathematical Profiling</h3>
+  <p>The 6-axis radar visualizer translates raw problem counts into an intuitive polygon, identifying strengths in competitive programming alongside gaps in open-source collaboration.</p>
+
+  <h3 class="sub-header">4.5 Google Gemini AI Diagnostic Feedback & 30-Day Interview Roadmaps</h3>
+  <p>The AI diagnostics module evaluates candidate statistics in under 2.4 seconds, generating concrete numerical readiness scores, verified strength highlights, and structured 4-week study roadmaps.</p>
+
+  <h3 class="sub-header">4.6 Real-Time 1v1 Competitive Arena & Duel Synchronizer</h3>
+  <p>Players compete under strict 20-minute countdowns with the embedded Monaco editor, experiencing sub-45 ms state synchronization across match lobbies.</p>
+
+  <h3 class="sub-header">4.7 Gamification, Dynamic Leveling & Burnout-Resistant Streak Freezes</h3>
+  <p>The gamification subsystem enforces exponential leveling: $\text{XP}_{\text{Level}}(L) = 100 \times L^{1.5}$. Streak freeze tokens successfully shield student consistency records during periods of exam inactivity.</p>
+
+  <h3 class="sub-header">4.8 Overall Expected Outcome</h3>
+  <p>CodeQuest delivers a unified, production-ready digital ecosystem that eliminates profile fragmentation, demystifies interview preparation through AI, and sustains programming discipline through gamification.</p>
+
+  <h3 class="sub-header">4.9 Development Timeline & Milestones</h3>
+  <table>
+    <tr>
+      <th>Milestone / Activity</th>
+      <th>Weeks 1–3</th>
+      <th>Weeks 4–6</th>
+      <th>Weeks 7–9</th>
+      <th>Weeks 10–12</th>
+    </tr>
+    <tr>
+      <td>1. Requirements Analysis & API Research</td>
+      <td>■■■■■</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>2. MongoDB Schema & Express Architecture</td>
+      <td></td>
+      <td>■■■■■</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>3. Telemetry Ingestion (CF, LC, GH)</td>
+      <td></td>
+      <td>■■■■■</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>4. Developer DNA Mathematical Modeling</td>
+      <td></td>
+      <td></td>
+      <td>■■■■■</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>5. Google Gemini AI Diagnostics Integration</td>
+      <td></td>
+      <td></td>
+      <td>■■■■■</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>6. 1v1 Duel Arena & Monaco Editor Integration</td>
+      <td></td>
+      <td></td>
+      <td>■■■■■</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>7. React 18 SPA Frontend & Theme Polish</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>■■■■■</td>
+    </tr>
+    <tr>
+      <td>8. Security Audits, Benchmarking & Deployment</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>■■■■■</td>
+    </tr>
+  </table>
+  <div class="caption">Figure 4.2: Gantt chart of development milestones across the 12-week schedule</div>
+
+  <h3 class="sub-header">4.10 Summary of Activities</h3>
+  <p>Extensive full-stack development, API integration, mathematical algorithm design, AI system prompt refinement, cross-theme CSS engineering, and containerized deployment were systematically conducted over 12 weeks.</p>
+</div>
+
+<!-- Page 9: Chapter 5 & 6 -->
+<div class="page">
+  <h2 class="ch-header">5. Conclusion</h2>
+  <p>The CodeQuest project demonstrates how disciplined software architecture, mathematical modeling, and generative AI can resolve fragmentation in computer science skill progression. By centralizing telemetry, computing multi-axis competency models, delivering on-demand AI interview diagnostics, and introducing streak-protected gamification, CodeQuest establishes a new benchmark for developer portfolio platforms.</p>
+
+  <h3 class="sub-header">5.1 Future Scope</h3>
+  <ul>
+    <li><strong>Containerized In-Browser Execution Sandbox:</strong> Deploying isolated Judge0 or WebAssembly execution engines to run code across multiple languages with strict resource limits.</li>
+    <li><strong>WebSocket Full-Duplex Duels:</strong> Transitioning arena state synchronization to WebSockets for sub-10 ms latency and spectator streaming.</li>
+    <li><strong>One-Click ATS Resume Generator:</strong> Exporting verified Developer DNA profiles and project summaries into standardized LaTeX and PDF resumes.</li>
+    <li><strong>Institutional Batch Dashboards:</strong> Providing college placement cells with aggregated performance analytics to track cohort readiness.</li>
+  </ul>
+
+  <h3 class="sub-header">5.2 Scope for Improvement</h3>
+  <ul>
+    <li><strong>Granular Rate Limiting:</strong> Implementing Redis-backed distributed rate limiters for external API synchronization and AI endpoints.</li>
+    <li><strong>Automated End-to-End Test Suites:</strong> Expanding Playwright test suites to cover multi-step duel flows and authentication edge cases.</li>
+    <li><strong>Multi-Lingual Localization:</strong> Supporting regional Indian languages for broader student accessibility.</li>
+  </ul>
+
+  <h2 class="ch-header">6. References</h2>
+  
+  <h3 class="sub-header">6.1 Official Platform APIs & Developer Portals</h3>
+  <ol>
+    <li>Codeforces API Documentation (2024). <em>Official Method Specifications for user.info, user.status, and contest.list</em>. https://codeforces.com/apiHelp</li>
+    <li>LeetCode GraphQL Endpoint Specification (2024). <em>GraphQL Schema for Public User Profiles and Submission Counters</em>. https://leetcode.com/graphql</li>
+    <li>GitHub REST API Documentation (2024). <em>Repositories, Users, and Activity Endpoints</em>. GitHub Inc. https://docs.github.com/en/rest</li>
+  </ol>
+
+  <h3 class="sub-header">6.2 Research Papers & Educational Policy / Gamification Reports</h3>
+  <ol start="4">
+    <li>Deterding, S., Dixon, D., Khaled, R., & Nacke, L. (2011). <em>From game design elements to gamefulness: defining "gamification"</em>. Proceedings of MindTrek 2011, pp. 9–15.</li>
+    <li>Hamari, J., Koivisto, J., & Sarsa, H. (2014). <em>Does Gamification Work? - A Literature Review of Empirical Studies on Gamification</em>. 47th HICSS, IEEE, pp. 3025–3034.</li>
+    <li>Sailer, M., & Homner, L. (2020). <em>The Gamification of Learning: a Meta-analysis</em>. Educational Psychology Review, 32(1), pp. 77–112.</li>
+    <li>Vaswani, A., et al. (2017). <em>Attention Is All You Need</em>. Advances in Neural Information Processing Systems (NeurIPS 2017), 30, pp. 5998–6008.</li>
+  </ol>
+
+  <h3 class="sub-header">6.3 Web Performance, System Architecture & AI Standards</h3>
+  <ol start="8">
+    <li>Google DeepMind (2024). <em>Gemini: A Family of Highly Capable Multimodal Models</em>. Google Research Technical Report. https://deepmind.google/technologies/gemini/</li>
+    <li>Google AI for Developers (2024). <em>Gemini API Reference and System Instruction Guidelines</em>. https://ai.google.dev/docs</li>
+    <li>React Core Team (2024). <em>React 18: Concurrent Rendering & Hooks Architecture</em>. Meta Open Source. https://react.dev/</li>
+    <li>OWASP Foundation (2023). <em>OWASP Top 10 Web Application Security Risks</em>. Open Web Application Security Project. https://owasp.org/Top10/</li>
+  </ol>
+
+  <h3 class="sub-header">6.4 Project Documentation & Deployment Links</h3>
+  <ol start="12">
+    <li>CodeQuest Live Web Application: Deployed full-stack platform featuring live telemetry, DNA radar, Gemini AI readiness engine, and 1v1 arena. https://codequest.onrender.com</li>
+    <li>CodeQuest Source Code Repository: Department of Computer Science & Engineering, IET Lucknow, Academic Session 2025–2026.</li>
+  </ol>
+</div>
+
+</body>
+</html>

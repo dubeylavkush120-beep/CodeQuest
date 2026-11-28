@@ -6,8 +6,8 @@ import { useForm } from 'react-hook-form';
 import { motion } from 'framer-motion';
 import api from './api.js';
 
-const iconMap = { Dashboard: LayoutDashboard, Platforms: Code2, Readiness: Brain, Arena: Swords, Activity: Activity, Goals: Goal, Achievements: Award, Leaderboard: Trophy, Portfolio: UserRound, Settings };
-const navItems = ['Dashboard', 'Platforms', 'Readiness', 'Arena', 'Activity', 'Goals', 'Achievements', 'Leaderboard', 'Portfolio', 'Settings'];
+const iconMap = { Dashboard: LayoutDashboard, Profile: UserRound, Platforms: Code2, Readiness: Brain, Arena: Swords, Activity: Activity, Goals: Goal, Achievements: Award, Leaderboard: Trophy, Portfolio: UserRound, Settings };
+const navItems = ['Dashboard', 'Profile', 'Platforms', 'Readiness', 'Arena', 'Activity', 'Goals', 'Achievements', 'Leaderboard', 'Portfolio', 'Settings'];
 const platformColors = { LeetCode: '#f59e0b', Codeforces: '#3b82f6', CodeChef: '#d97706', GeeksforGeeks: '#10b981', GitHub: '#a855f7' };
 const fmt = (n) => Number(n || 0).toLocaleString('en-US');
 
@@ -337,7 +337,9 @@ function AuthScreen({ mode, setMode, onSubmit, error, theme, toggleTheme }) {
 }
 
 function Workspace({ user, setUser, logout, theme, toggleTheme, setTheme }) {
-  const [page, setPage] = useState('Dashboard'), [mobileNav, setMobileNav] = useState(false), [toast, setToast] = useState('');
+  const location = useLocation(), navigate = useNavigate();
+  const initialPage = location.pathname.toLowerCase() === '/profile' ? 'Profile' : 'Dashboard';
+  const [page, setPage] = useState(initialPage), [mobileNav, setMobileNav] = useState(false), [toast, setToast] = useState('');
   const [dashboard, setDashboard] = useState(null), [refreshKey, setRefreshKey] = useState(0);
   const [refreshingAll, setRefreshingAll] = useState(false);
   const [greet, setGreet] = useState(greeting);
@@ -345,6 +347,27 @@ function Workspace({ user, setUser, logout, theme, toggleTheme, setTheme }) {
   const notify = (message) => { setToast(message); window.setTimeout(() => setToast(''), 3000); };
   useEffect(() => { api.get('/dashboard').then(r => setDashboard(r.data)).catch(e => notify(e.response?.data?.message || 'Could not load dashboard.')); }, [refreshKey]);
   useEffect(() => { const timer = setInterval(() => setGreet(greeting()), 60000); return () => clearInterval(timer); }, []);
+
+  useEffect(() => {
+    if (location.pathname.toLowerCase() === '/profile' && page !== 'Profile') {
+      setPage('Profile');
+    }
+  }, [location.pathname]);
+
+  const handleNavigate = (newPage) => {
+    setPage(newPage);
+    setMobileNav(false);
+    if (newPage === 'Profile') {
+      if (location.pathname !== '/profile') {
+        window.history.pushState(null, '', '/profile');
+      }
+    } else if (newPage === 'Dashboard') {
+      if (location.pathname !== '/') {
+        window.history.pushState(null, '', '/');
+      }
+    }
+  };
+
   const PageIcon = iconMap[page] || LayoutDashboard;
 
   const refreshAllPlatforms = async () => {
@@ -372,10 +395,10 @@ function Workspace({ user, setUser, logout, theme, toggleTheme, setTheme }) {
   };
 
   return <div className="app-shell">
-    <aside className={`sidebar ${mobileNav ? 'show' : ''}`}><div className="side-brand"><div className="brand-mark"><Code2 size={20}/></div><span>codequest</span><button className="mobile-close icon-button" onClick={() => setMobileNav(false)}><X size={18}/></button></div><div className="side-label">WORKSPACE</div><nav>{navItems.map(item => { const I = iconMap[item]; return <button key={item} onClick={() => { setPage(item); setMobileNav(false); }} className={`nav-item ${page === item ? 'active' : ''}`}><I size={17}/><span>{item}</span>{item === 'Achievements' && <span className="nav-count">2</span>}</button>; })}</nav><div className="side-spacer"/><div className="sidebar-plan"><div className="plan-icon"><Sparkles size={16}/></div><div><strong>Your next milestone</strong><span>{dashboard?.stats?.solved ? `${Math.max(0, 100 - dashboard.stats.solved)} solves to Century Club` : 'Sync your first profile'}</span></div><ArrowRight size={15}/></div><div className="user-menu"><div className="avatar">{user.name?.slice(0,1).toUpperCase()}</div><div className="user-info"><strong>{user.name}</strong><span>@{user.username} · {user.equippedTitle || 'Explorer'}</span></div><button className="icon-button" onClick={logout} title="Sign out"><LogOut size={17}/></button></div></aside>
+    <aside className={`sidebar ${mobileNav ? 'show' : ''}`}><div className="side-brand"><div className="brand-mark"><Code2 size={20}/></div><span>codequest</span><button className="mobile-close icon-button" onClick={() => setMobileNav(false)}><X size={18}/></button></div><div className="side-label">WORKSPACE</div><nav>{navItems.map(item => { const I = iconMap[item]; return <button key={item} onClick={() => handleNavigate(item)} className={`nav-item ${page === item ? 'active' : ''}`}><I size={17}/><span>{item}</span>{item === 'Achievements' && <span className="nav-count">2</span>}</button>; })}</nav><div className="side-spacer"/><div className="sidebar-plan"><div className="plan-icon"><Sparkles size={16}/></div><div><strong>Your next milestone</strong><span>{dashboard?.stats?.solved ? `${Math.max(0, 100 - dashboard.stats.solved)} solves to Century Club` : 'Sync your first profile'}</span></div><ArrowRight size={15}/></div><div className="user-menu"><button type="button" className={`user-profile-btn ${page === 'Profile' ? 'active' : ''}`} onClick={() => handleNavigate('Profile')} title="View your profile" aria-label="View your profile"><div className="avatar">{user.name?.slice(0,1).toUpperCase()}</div><div className="user-info"><strong>{user.name}</strong><span>@{user.username} · {user.equippedTitle || 'Explorer'}</span></div></button><button className="icon-button" onClick={logout} title="Sign out" aria-label="Sign out"><LogOut size={17}/></button></div></aside>
     {mobileNav && <div className="scrim" onClick={() => setMobileNav(false)}/>}
-    <main className="main"><header className="topbar"><div className="top-left"><button className="icon-button mobile-menu" onClick={() => setMobileNav(true)}><Menu size={20}/></button><div className="breadcrumb">Workspace <span>/</span> <strong>{page}</strong></div></div><div className="top-actions"><button className="theme-toggle-btn" onClick={toggleTheme} title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'} aria-label="Toggle theme">{theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}<span>{theme === 'dark' ? 'Light' : 'Dark'}</span></button><button className="button small btn-refresh" onClick={refreshAllPlatforms} disabled={refreshingAll} title="One-click refresh: fetch latest solved problems & contest ratings"><RefreshCw size={13} className={refreshingAll ? 'spin' : ''}/><span>{refreshingAll ? 'Syncing...' : 'Refresh Stats'}</span></button><button className="streak-freeze-pill" onClick={buyFreeze} title="Click to acquire streak freeze protection"><Snowflake size={14}/><span>{user.streakFreezes ?? 1} Freeze</span></button><div className="search-box"><Search size={16}/><input placeholder="Search anything..." aria-label="Search"/><kbd>⌘ K</kbd></div><button className="icon-button notification-button" title="Notifications" onClick={() => notify('You’re all caught up.') }><Bell size={18}/><i/></button><div className="top-avatar">{user.name?.slice(0,1).toUpperCase()}</div></div></header><div className="content"><div className="page-heading"><div><div className="eyebrow"><PageIcon size={13}/> CODEQUEST / {page.toUpperCase()}</div><h1>{page === 'Dashboard' ? `Good ${greet}, ${user.name?.split(' ')[0]}.` : page}</h1><p>{page === 'Dashboard' ? 'Here’s what your coding journey looks like today.' : pageSubtitle(page)}</p></div>{page === 'Dashboard' && <button className="button primary" onClick={() => setPage('Activity')}><Plus size={16}/> Log activity</button>}</div>
-      {page === 'Dashboard' ? <DashboardPage data={dashboard} user={user} onNavigate={setPage} onReload={reload} notify={notify} onRefreshAll={refreshAllPlatforms} isRefreshing={refreshingAll} theme={theme}/> : <PageContent page={page} data={dashboard} user={user} setUser={setUser} reload={reload} notify={notify} theme={theme} setTheme={setTheme}/>}
+    <main className="main"><header className="topbar"><div className="top-left"><button className="icon-button mobile-menu" onClick={() => setMobileNav(true)} aria-label="Open menu"><Menu size={20}/></button><div className="breadcrumb">Workspace <span>/</span> <strong>{page}</strong></div></div><div className="top-actions"><button className="theme-toggle-btn" onClick={toggleTheme} title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'} aria-label="Toggle theme">{theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}<span>{theme === 'dark' ? 'Light' : 'Dark'}</span></button><button className="button small btn-refresh" onClick={refreshAllPlatforms} disabled={refreshingAll} title="One-click refresh: fetch latest solved problems & contest ratings"><RefreshCw size={13} className={refreshingAll ? 'spin' : ''}/><span>{refreshingAll ? 'Syncing...' : 'Refresh Stats'}</span></button><button className="streak-freeze-pill" onClick={buyFreeze} title="Click to acquire streak freeze protection"><Snowflake size={14}/><span>{user.streakFreezes ?? 1} Freeze</span></button><div className="search-box"><Search size={16}/><input placeholder="Search anything..." aria-label="Search"/><kbd>⌘ K</kbd></div><button className="icon-button notification-button" title="Notifications" onClick={() => notify('You’re all caught up.') }><Bell size={18}/><i/></button><button type="button" className={`top-avatar top-profile-btn ${page === 'Profile' ? 'active' : ''}`} onClick={() => handleNavigate('Profile')} title="View your Profile" aria-label="View your Profile">{user.name?.slice(0,1).toUpperCase()}</button></div></header><div className="content"><div className="page-heading"><div><div className="eyebrow"><PageIcon size={13}/> CODEQUEST / {page.toUpperCase()}</div><h1>{page === 'Dashboard' ? `Good ${greet}, ${user.name?.split(' ')[0]}.` : page}</h1><p>{page === 'Dashboard' ? 'Here’s what your coding journey looks like today.' : pageSubtitle(page)}</p></div>{page === 'Dashboard' && <button className="button primary" onClick={() => handleNavigate('Activity')}><Plus size={16}/> Log activity</button>}</div>
+      {page === 'Dashboard' ? <DashboardPage data={dashboard} user={user} onNavigate={handleNavigate} onReload={reload} notify={notify} onRefreshAll={refreshAllPlatforms} isRefreshing={refreshingAll} theme={theme}/> : <PageContent page={page} data={dashboard} user={user} setUser={setUser} reload={reload} notify={notify} theme={theme} setTheme={setTheme} onNavigate={handleNavigate}/>}
     </div></main>{toast && <div className="toast"><Check size={16}/>{toast}</div>}</div>;
 }
 function greeting() {
@@ -384,7 +407,7 @@ function greeting() {
   if (h >= 12 && h < 17) return 'afternoon';
   return 'evening';
 }
-function pageSubtitle(page) { return ({ Platforms: 'Connect your coding accounts and keep your progress together.', Readiness: 'AI-evaluated match scores and recommendations for top tech companies.', Arena: 'Live 1v1 speed coding duels with friends.', Activity: 'Record your coding sessions and build a consistent habit.', Goals: 'Set clear targets and celebrate the progress you make.', Achievements: 'A record of your milestones and the work behind them.', Leaderboard: 'See how your community is progressing.', Portfolio: 'Shape a public home and verified dossier for your developer story.', Settings: 'Keep your profile, developer title, and preferences up to date.' })[page]; }
+function pageSubtitle(page) { return ({ Profile: 'Your verified developer identity, multi-platform telemetry, and skill matrix.', Platforms: 'Connect your coding accounts and keep your progress together.', Readiness: 'AI-evaluated match scores and recommendations for top tech companies.', Arena: 'Live 1v1 speed coding duels with friends.', Activity: 'Record your coding sessions and build a consistent habit.', Goals: 'Set clear targets and celebrate the progress you make.', Achievements: 'A record of your milestones and the work behind them.', Leaderboard: 'See how your community is progressing.', Portfolio: 'Shape a public home and verified dossier for your developer story.', Settings: 'Keep your profile, developer title, and preferences up to date.' })[page]; }
 
 function ActivityHeatmap({ activity = [], stats = {} }) {
   const { weeks, monthLabels, totalSolvedInYear, activeDaysInYear } = useMemo(() => {
@@ -1042,7 +1065,174 @@ function BadgeIcon({ name, icon, index, size = 22 }) {
 }
 function EmptyChart({ onAction }) { return <div className="empty-chart"><div className="empty-icon"><Activity size={19}/></div><strong>No verified activity yet</strong><span>Once a trusted data source is connected, your coding rhythm will show here.</span><button className="text-button" onClick={onAction}>See activity options <ArrowRight size={14}/></button></div>; }
 
-function PageContent({ page, data, user, setUser, reload, notify, theme, setTheme }) {
+function ProfilePage({ data, user, setUser, reload, notify, theme, onNavigate }) {
+  const stats = data?.stats || {};
+  const accounts = data?.accounts || [];
+  const badges = data?.badges || [];
+
+  const copyProfileLink = async () => {
+    const url = `${window.location.origin}/u/${user.username}`;
+    await navigator.clipboard.writeText(url);
+    notify('Profile dossier link copied to clipboard!');
+  };
+
+  return (
+    <div className="section-stack profile-page-stack">
+      {/* 1. Profile Hero Banner */}
+      <div className="panel profile-hero-panel">
+        <div className="profile-hero-left">
+          <div className="avatar profile-hero-avatar">
+            {user.name?.slice(0, 1).toUpperCase()}
+          </div>
+          <div className="profile-hero-info">
+            <div className="profile-hero-title-row">
+              <h2>{user.name}</h2>
+              <span className="profile-role-badge">
+                <ShieldCheck size={13} /> {user.equippedTitle || 'Explorer'}
+              </span>
+            </div>
+            <div className="profile-meta-row">
+              <span className="profile-meta-item">@{user.username}</span>
+              {user.college && <span className="profile-meta-item">🏛️ {user.college}</span>}
+              {user.graduationYear && <span className="profile-meta-item">🎓 Class of {user.graduationYear}</span>}
+              {user.timezone && <span className="profile-meta-item">🌐 {user.timezone}</span>}
+            </div>
+            {user.bio ? (
+              <p className="profile-hero-bio">{user.bio}</p>
+            ) : (
+              <p className="profile-hero-bio text-muted">No bio added yet. Add a personal bio in Settings to showcase your goals.</p>
+            )}
+          </div>
+        </div>
+
+        <div className="profile-hero-actions">
+          <button type="button" className="button" onClick={copyProfileLink} title="Copy shareable public profile link">
+            <Copy size={14} /> Copy Link
+          </button>
+          <a className="button" href={`/u/${user.username}`} target="_blank" rel="noreferrer" title="Open live public candidate dossier">
+            <ExternalLink size={14} /> View Dossier
+          </a>
+          <button type="button" className="button primary" onClick={() => onNavigate('Settings')} title="Edit profile details and titles">
+            <Settings size={14} /> Edit Profile
+          </button>
+        </div>
+      </div>
+
+      {/* 2. Key Stats Strip */}
+      <div className="profile-stats-grid">
+        <div className="stat-card">
+          <div className="stat-top"><span>PROGRESS SCORE</span><Award size={15} /></div>
+          <div className="stat-value">{stats.score || 0}<small style={{ fontSize: '12px', fontWeight: 500, opacity: 0.7 }}>/100</small></div>
+          <div className="stat-change">Verified Coding Index</div>
+        </div>
+        <div className="stat-card">
+          <div className="stat-top"><span>TOTAL SOLVED</span><Code2 size={15} /></div>
+          <div className="stat-value">{fmt(stats.solved || 0)}</div>
+          <div className="stat-change">{accounts.length} connected platforms</div>
+        </div>
+        <div className="stat-card">
+          <div className="stat-top"><span>ACTIVE STREAK</span><Flame size={15} /></div>
+          <div className="stat-value">{stats.streak || 0} <small style={{ fontSize: '13px', fontWeight: 500 }}>days</small></div>
+          <div className="stat-change">Longest: {stats.longestStreak || 0}d · ❄️ {user.streakFreezes ?? 1} Freezes</div>
+        </div>
+        <div className="stat-card">
+          <div className="stat-top"><span>LEVEL & XP</span><Zap size={15} /></div>
+          <div className="stat-value">Lvl {stats.level || 1}</div>
+          <div className="stat-change">{fmt(stats.xp || 0)} Total XP earned</div>
+        </div>
+      </div>
+
+      {/* 3. Developer DNA & Synced Platforms */}
+      <div className="profile-columns-grid">
+        <DeveloperDNACard dna={data?.dna} archetype={data?.dna?.archetype} theme={theme} />
+
+        <div className="panel profile-platforms-card">
+          <div className="panel-header">
+            <div>
+              <h3>Synced Platforms</h3>
+              <p>Live verified accounts from official APIs</p>
+            </div>
+            <button type="button" className="button small" onClick={() => onNavigate('Platforms')}>
+              <Plus size={13} /> Manage
+            </button>
+          </div>
+
+          {accounts.length ? (
+            <div className="platform-list">
+              {accounts.map(a => (
+                <div className="platform-row" key={a._id}>
+                  <div className="platform-symbol" style={{ '--platform-color': platformColors[a.platform] || '#a855f7' }}>
+                    <Code2 size={16} />
+                  </div>
+                  <div className="platform-name">
+                    <strong>{a.platform}</strong>
+                    <span>@{a.handle}</span>
+                  </div>
+                  <div className="platform-solved">
+                    <strong>{a.stats?.solved != null ? `${fmt(a.stats.solved)} solved` : (a.stats?.rating != null ? `Rating ${fmt(a.stats.rating)}` : '—')}</strong>
+                    <span>{a.stats?.rating != null ? `Rating ${fmt(a.stats.rating)}` : (a.stats?.rank || 'Synced')}</span>
+                  </div>
+                  {a.profile?.profileUrl && (
+                    <a href={a.profile.profileUrl} target="_blank" rel="noreferrer" className="icon-button" title={`Open ${a.platform} Profile`}>
+                      <ExternalLink size={14} />
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="empty-inline">
+              <div className="empty-icon"><Code2 size={18} /></div>
+              <div>
+                <strong>No accounts connected yet</strong>
+                <span>Connect LeetCode, Codeforces, GitHub and more.</span>
+              </div>
+              <button type="button" className="button small primary" onClick={() => onNavigate('Platforms')}>
+                Connect Platform
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* 4. Badges & Milestones */}
+      <div className="panel profile-badges-panel">
+        <div className="panel-header">
+          <div>
+            <h3>Badges & Milestones</h3>
+            <p>Milestones unlocked as your verified solves and streaks grow</p>
+          </div>
+          <button type="button" className="text-button" onClick={() => onNavigate('Achievements')}>
+            View All Achievements <ArrowRight size={14} />
+          </button>
+        </div>
+
+        <div className="badge-grid">
+          {(badges || []).map((b, i) => {
+            const tier = (b.tier || 'COMMON').toLowerCase();
+            return (
+              <div className={`badge-card ${b.unlocked ? 'unlocked' : 'locked'}`} key={b.name}>
+                <div className={`badge-art badge-${i} tier-${tier}`}>
+                  <BadgeIcon name={b.name} icon={b.icon} index={i} size={18} />
+                  {b.unlocked && <span className="badge-check"><Check size={10} /></span>}
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
+                  <strong>{b.name}</strong>
+                  <span className={`badge-tier-tag ${tier}`} style={{ width: 'fit-content', padding: '1px 5px', fontSize: 8 }}>
+                    {b.tier || 'COMMON'}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PageContent({ page, data, user, setUser, reload, notify, theme, setTheme, onNavigate }) {
+  if (page === 'Profile') return <ProfilePage data={data} user={user} setUser={setUser} reload={reload} notify={notify} theme={theme} onNavigate={onNavigate}/>;
   if (page === 'Platforms') return <PlatformsPage accounts={data?.accounts || []} reload={reload} notify={notify}/>;
   if (page === 'Readiness') return <ReadinessPage notify={notify}/>;
   if (page === 'Arena') return <ArenaPage user={user} notify={notify} reload={reload}/>;
@@ -1227,7 +1417,7 @@ function PlatformsPage({ accounts, reload, notify }) {
                     </td>
                     <td>
                       {a.profile?.profileUrl ? (
-                        <a href={a.profile.profileUrl} target="_blank" rel="noreferrer" style={{ textDecoration: 'underline', color: '#c4b5fd' }}>
+                        <a href={a.profile.profileUrl} target="_blank" rel="noreferrer" className="table-link-handle">
                           @{a.handle}
                         </a>
                       ) : (
@@ -1237,7 +1427,7 @@ function PlatformsPage({ accounts, reload, notify }) {
                     <td>
                       <strong style={{ fontSize: '12px' }}>{a.stats?.solved == null ? '—' : fmt(a.stats.solved)}</strong>
                       {a.platform === 'LeetCode' && a.stats?.easy != null && (
-                        <div style={{ fontSize: '9px', color: '#888a97', marginTop: '3px' }}>
+                        <div className="table-subtext" style={{ marginTop: '3px' }}>
                           E: {a.stats.easy} · M: {a.stats.medium} · H: {a.stats.hard}
                         </div>
                       )}
@@ -1248,10 +1438,10 @@ function PlatformsPage({ accounts, reload, notify }) {
                           {a.stats?.rating != null ? (
                             <strong style={{ color: '#f59e0b', fontSize: '11px' }}>Contest: {fmt(a.stats.rating)}</strong>
                           ) : (
-                            <span style={{ color: '#888a97', fontSize: '11px' }}>Unrated</span>
+                            <span className="table-subtext" style={{ fontSize: '11px' }}>Unrated</span>
                           )}
                           {a.stats?.rank && (
-                            <div style={{ fontSize: '9px', color: '#a78bfa', marginTop: '2px' }}>
+                            <div className="table-rank-lc" style={{ fontSize: '9px', marginTop: '2px' }}>
                               {a.stats.rank}
                             </div>
                           )}
@@ -1261,13 +1451,13 @@ function PlatformsPage({ accounts, reload, notify }) {
                           {a.stats?.rating != null ? (
                             <strong style={{ color: '#3b82f6', fontSize: '11px' }}>Rating: {fmt(a.stats.rating)}</strong>
                           ) : (
-                            <span style={{ color: '#888a97', fontSize: '11px' }}>Unrated</span>
+                            <span className="table-subtext" style={{ fontSize: '11px' }}>Unrated</span>
                           )}
                           {a.stats?.maxRating && a.stats.maxRating !== a.stats.rating && (
-                            <div style={{ fontSize: '9px', color: '#888a97', marginTop: '1px' }}>Max: {fmt(a.stats.maxRating)}</div>
+                            <div className="table-subtext" style={{ fontSize: '9px', marginTop: '1px' }}>Max: {fmt(a.stats.maxRating)}</div>
                           )}
                           {a.stats?.rank && (
-                            <div style={{ fontSize: '9px', color: '#60a5fa', textTransform: 'capitalize', marginTop: '1px' }}>
+                            <div className="table-rank-cf" style={{ fontSize: '9px', textTransform: 'capitalize', marginTop: '1px' }}>
                               {a.stats.rank}
                             </div>
                           )}
@@ -1612,7 +1802,7 @@ function SettingsPage({ user, setUser, notify, theme, setTheme }) {
         {/* Theme & Display Mode Preference */}
         <div className="settings-theme-section">
           <strong style={{ fontSize: '13px' }}>Theme & Appearance</strong>
-          <p style={{ margin: '2px 0 10px', fontSize: '11px', color: '#9ca3af' }}>
+          <p className="settings-subtext">
             Choose between a high-contrast dark cyberpunk theme or a crisp modern light theme.
           </p>
           <div className="theme-selector-group">
@@ -1624,7 +1814,7 @@ function SettingsPage({ user, setUser, notify, theme, setTheme }) {
               <Moon size={18} />
               <div style={{ textAlign: 'left' }}>
                 <strong style={{ display: 'block', fontSize: '12px' }}>Dark Mode</strong>
-                <span style={{ display: 'block', fontSize: '10px', opacity: 0.75 }}>Midnight Cyberpunk</span>
+                <span className="theme-card-sub">Midnight Cyberpunk</span>
               </div>
             </button>
             <button
@@ -1635,16 +1825,16 @@ function SettingsPage({ user, setUser, notify, theme, setTheme }) {
               <Sun size={18} />
               <div style={{ textAlign: 'left' }}>
                 <strong style={{ display: 'block', fontSize: '12px' }}>Light Mode</strong>
-                <span style={{ display: 'block', fontSize: '10px', opacity: 0.75 }}>Clean Modern Day</span>
+                <span className="theme-card-sub">Clean Modern Day</span>
               </div>
             </button>
           </div>
         </div>
 
-        <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="settings-freeze-row">
           <div>
             <strong style={{ fontSize: '13px' }}>Streak Freeze Protection</strong>
-            <p style={{ margin: '2px 0 0', fontSize: '11px', color: '#9ca3af' }}>
+            <p className="settings-subtext">
               Active Freezes: ❄️ {user.streakFreezes ?? 1} (Prevents your streak from breaking if you miss a day)
             </p>
           </div>
